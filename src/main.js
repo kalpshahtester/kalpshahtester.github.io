@@ -8,6 +8,20 @@ function setMenu(open) {
   nav.classList.toggle("open", open);
 }
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+const compactNav = matchMedia("(max-width: 1024px)");
+compactNav.addEventListener("change", () => {
+  const focusWasInside = nav.contains(document.activeElement);
+  const toggleWasFocused = document.activeElement === menu;
+  setMenu(false);
+  if (compactNav.matches && focusWasInside) menu.focus();
+  if (!compactNav.matches && toggleWasFocused) nav.querySelector("a")?.focus();
+});
+document.addEventListener("pointerdown", event => {
+  if (menu.getAttribute("aria-expanded") === "true" &&
+      !nav.contains(event.target) && !menu.contains(event.target)) {
+    setMenu(false);
+  }
+});
 nav.addEventListener("click", event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || menu.getAttribute("aria-expanded") !== "true") return;
@@ -65,13 +79,14 @@ captureButtons.forEach(button => {
     }
     for (const capture of captures) {
       const selected = capture.dataset.evidenceImage === button.dataset.capture;
-      if (selected && capture.hidden && !motion.matches) {
+      const wasHidden = capture.hidden;
+      capture.hidden = !selected;
+      if (selected && wasHidden && !motion.matches) {
         capture.animate?.([{ transform: "scale(1.035)" }, { transform: "scale(1)" }], {
           duration: 270,
           easing: "ease-out"
         });
       }
-      capture.hidden = !selected;
     }
   });
 });
@@ -150,6 +165,7 @@ async function mountPortfolioMotion() {
       import("gsap/ScrollTrigger")
     ]);
     gsap.registerPlugin(ScrollTrigger);
+    removeEventListener("scroll", startScrollMotion);
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -162,7 +178,6 @@ async function mountPortfolioMotion() {
       }
 
       const revealTargets = [
-        ".defect-preview .hero-evidence",
         ".qa-results dd",
         ".editorial-profile h2",
         ".work-body",
@@ -208,7 +223,6 @@ async function mountPortfolioMotion() {
 
 function startScrollMotion() {
   if (motion.matches || (scrollY === 0 && !location.hash)) return;
-  removeEventListener("scroll", startScrollMotion);
   mountPortfolioMotion();
 }
 
