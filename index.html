@@ -323,46 +323,36 @@ body.precision{--portfolio-paper:#0a0b0e;--portfolio-ink:#f5f6f9;--portfolio-mut
  .precision .hud-nav .nav-toggle{padding-inline:9px}
 }
 </style><style>
-/* Responsive vertical rhythm: section separation and internal breathing room. */
-body.precision{
- --section-space:clamp(56px,6.5vw,104px);
- --section-gap:clamp(24px,3.4vw,56px);
- --heading-gap:clamp(22px,3vw,40px);
-}
-.precision main > section:is(.content-section,.defect-preview,.investigation,.device-section,.editorial-profile){
- padding-block:var(--section-space);
-}
-.precision main > section + section{margin-block-start:0}
-.precision main > section .section-heading{margin-block:12px var(--heading-gap)}
-.precision main > section .section-heading>p{margin-block-start:0}
-.precision main > section .section-index{margin-block-end:12px}
-.precision main > section:is(.defect-preview,.device-section,.editorial-profile){row-gap:var(--section-gap)}
-.precision .hero{padding-block:clamp(36px,5vw,80px) var(--section-gap)}
-.precision .qa-results{padding-block:0 var(--section-gap)}
-.precision .qa-results h2{margin-bottom:16px}
-.precision .investigation-layout{margin-top:var(--section-gap)}
-.precision .work-grid{row-gap:var(--section-gap)}
-.precision .experience-layout{row-gap:var(--section-gap)}
-.precision .certificates{margin-top:var(--section-gap)}
-.precision #qa-lab{padding-block-end:var(--section-space)}
-.precision #footer-contact{margin-block-start:var(--section-gap);padding-block:var(--section-space) clamp(24px,3vw,40px)}
-.precision #footer-contact h2{margin-block:0 var(--heading-gap);line-height:1.05}
-.precision #footer-contact .footer-primary{margin-block:0 var(--section-gap);padding-block-start:var(--heading-gap);row-gap:var(--heading-gap)}
-.precision #footer-contact .footer-contact-links{padding-block:0;row-gap:12px}
-.precision #footer-contact .footer-bottom{padding-top:20px}
-@media(max-width:1024px){
- body.precision{--section-space:clamp(48px,7vw,76px);--section-gap:clamp(24px,4vw,40px);--heading-gap:clamp(20px,3.4vw,32px)}
-}
+/* Physical section gaps, independent of section backgrounds and footer paint. */
+body.precision{--section-space:clamp(48px,5.5vw,88px);--section-gap:clamp(28px,3.5vw,60px);--heading-gap:clamp(24px,3vw,40px)}
+body.precision #main{display:flow-root;padding-bottom:var(--section-gap)}
+body.precision #main > section:is(.content-section,.defect-preview,.investigation,.device-section,.editorial-profile){padding-block:var(--section-space)}
+body.precision #main > section + section:not(.qa-results){margin-block-start:var(--section-gap)}
+body.precision #main > section .section-heading{margin-block:12px var(--heading-gap)}
+body.precision #main > section .section-index{margin-block-end:12px}
+body.precision #main > section:is(.defect-preview,.device-section,.editorial-profile){row-gap:var(--section-gap)}
+body.precision .hero{padding-block:clamp(36px,5vw,80px) 24px}
+body.precision .qa-results{padding-block:12px 24px}
+body.precision .qa-results h2{margin-bottom:16px}
+body.precision .investigation-layout{margin-top:var(--section-gap)}
+body.precision .work-grid,body.precision .experience-layout{row-gap:var(--section-gap)}
+body.precision .certificates{margin-top:var(--section-gap)}
+body.precision #main > #qa-lab{padding-block-end:var(--section-space)}
+body.precision .footer-separation-gap{display:block;width:100%;height:var(--section-gap);min-height:28px;background:#0a0b0e;flex:none}
+body.precision #footer-contact{margin-block-start:0;padding-block:var(--section-space) clamp(24px,3vw,40px)}
+body.precision #footer-contact::before{inset:0;clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax #11141b}
+body.precision #footer-contact h2{margin-block:0 var(--heading-gap);line-height:1.08}
+body.precision #footer-contact .footer-primary{margin-block:0 var(--section-gap);padding-block-start:var(--heading-gap);row-gap:var(--heading-gap)}
+body.precision #footer-contact .footer-contact-links{padding-block:0;row-gap:12px}
+body.precision #footer-contact .footer-bottom{padding-top:20px}
 @media(max-width:760px){
- body.precision{--section-space:clamp(44px,8vw,60px);--section-gap:24px;--heading-gap:22px}
- .precision main > section .section-heading>p{margin-block-start:14px}
- .precision .hero{padding-block:36px var(--section-gap)}
- .precision .editorial-profile h2{margin-bottom:16px}
- .precision #footer-contact .footer-primary{row-gap:24px}
- .precision #footer-contact .footer-availability p{margin-top:10px}
- .precision #footer-contact .footer-contact-links{row-gap:12px}
+ body.precision{--section-space:clamp(44px,7vw,60px);--section-gap:32px;--heading-gap:26px}
+ body.precision #main > section .section-heading>p{margin-top:14px}
+ body.precision .hero{padding-block:36px 24px}
+ body.precision #footer-contact .footer-primary{row-gap:24px}
+ body.precision #footer-contact .footer-availability p{margin-top:10px}
 }
-@media(min-width:1920px){body.precision{--section-space:112px;--section-gap:56px;--heading-gap:40px}}
+@media(min-width:1920px){body.precision{--section-space:96px;--section-gap:64px;--heading-gap:40px}}
 </style></head>
   <body class="precision">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -480,6 +470,7 @@ body.precision{
       </div></div></div></section>
 <section class="content-section section-wrap" id="qa-lab" aria-labelledby="lab-title"><p class="section-index">08 / INTERACTIVE QA LAB</p><div class="section-heading"><h2 id="lab-title">Think like a <em>tester.</em></h2><p>Explore sample test design and defect reporting. These exercises are simulations, not production test results.</p></div><div class="toolkit-grid lab-grid"><article><h3>Boundary value analysis</h3><p>Requirement: quantity must be an integer from 1 to 10.</p><form id="qa-boundary"><label for="qa-value">Test quantity</label><input id="qa-value" type="text" inputmode="numeric" required><button class="button" type="submit">Evaluate</button><p id="qa-result" role="status"></p></form></article><article><h3>Find the defect</h3><p>Expected: an invalid password must prevent sign-in. Observed: sign-in succeeds.</p><details><summary>Reveal analysis</summary><p>Functional defect: authentication accepts invalid credentials. Potentially critical; confirm reproducibility and security impact before assigning final severity.</p></details></article><article><h3>Bug lifecycle</h3><p>Explore a typical defect workflow.</p><label for="qa-stage">Defect status</label><select id="qa-stage"><option>New</option><option>In progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select><p id="qa-stage-result" role="status">Record reproduction steps and evidence.</p></article><article><h3>Test evidence</h3><p>Explore original test cases, execution records and defect documentation.</p><a class="button" href="/projects/saucedemo.html">View project evidence →</a><p><a href="https://github.com/kalpshahtester/kalpshahtester.github.io/actions">View actual portfolio CI results →</a></p></article></div></section>
 </main>
+    <div class="footer-separation-gap" aria-hidden="true"></div>
     <footer class="site-footer section-wrap" id="footer-contact" aria-label="Contact and portfolio footer">
   <h2>Let’s talk<br><em>about QA.</em></h2><div class="footer-primary">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA TESTER</small></span></a>
