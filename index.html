@@ -322,6 +322,47 @@ body.precision{--portfolio-paper:#0a0b0e;--portfolio-ink:#f5f6f9;--portfolio-mut
  .precision .hud-nav .brand-copy{font-size:.83rem}
  .precision .hud-nav .nav-toggle{padding-inline:9px}
 }
+</style><style>
+/* Responsive vertical rhythm: section separation and internal breathing room. */
+body.precision{
+ --section-space:clamp(56px,6.5vw,104px);
+ --section-gap:clamp(24px,3.4vw,56px);
+ --heading-gap:clamp(22px,3vw,40px);
+}
+.precision main > section:is(.content-section,.defect-preview,.investigation,.device-section,.editorial-profile){
+ padding-block:var(--section-space);
+}
+.precision main > section + section{margin-block-start:0}
+.precision main > section .section-heading{margin-block:12px var(--heading-gap)}
+.precision main > section .section-heading>p{margin-block-start:0}
+.precision main > section .section-index{margin-block-end:12px}
+.precision main > section:is(.defect-preview,.device-section,.editorial-profile){row-gap:var(--section-gap)}
+.precision .hero{padding-block:clamp(36px,5vw,80px) var(--section-gap)}
+.precision .qa-results{padding-block:0 var(--section-gap)}
+.precision .qa-results h2{margin-bottom:16px}
+.precision .investigation-layout{margin-top:var(--section-gap)}
+.precision .work-grid{row-gap:var(--section-gap)}
+.precision .experience-layout{row-gap:var(--section-gap)}
+.precision .certificates{margin-top:var(--section-gap)}
+.precision #qa-lab{padding-block-end:var(--section-space)}
+.precision #footer-contact{margin-block-start:var(--section-gap);padding-block:var(--section-space) clamp(24px,3vw,40px)}
+.precision #footer-contact h2{margin-block:0 var(--heading-gap);line-height:1.05}
+.precision #footer-contact .footer-primary{margin-block:0 var(--section-gap);padding-block-start:var(--heading-gap);row-gap:var(--heading-gap)}
+.precision #footer-contact .footer-contact-links{padding-block:0;row-gap:12px}
+.precision #footer-contact .footer-bottom{padding-top:20px}
+@media(max-width:1024px){
+ body.precision{--section-space:clamp(48px,7vw,76px);--section-gap:clamp(24px,4vw,40px);--heading-gap:clamp(20px,3.4vw,32px)}
+}
+@media(max-width:760px){
+ body.precision{--section-space:clamp(44px,8vw,60px);--section-gap:24px;--heading-gap:22px}
+ .precision main > section .section-heading>p{margin-block-start:14px}
+ .precision .hero{padding-block:36px var(--section-gap)}
+ .precision .editorial-profile h2{margin-bottom:16px}
+ .precision #footer-contact .footer-primary{row-gap:24px}
+ .precision #footer-contact .footer-availability p{margin-top:10px}
+ .precision #footer-contact .footer-contact-links{row-gap:12px}
+}
+@media(min-width:1920px){body.precision{--section-space:112px;--section-gap:56px;--heading-gap:40px}}
 </style></head>
   <body class="precision">
     <a class="skip-link" href="#main">Skip to content</a>
