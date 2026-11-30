@@ -286,7 +286,43 @@ body.precision{--portfolio-paper:#0a0b0e;--portfolio-ink:#f5f6f9;--portfolio-mut
  .precision .case-chapters a{font-size:.72rem;padding-inline:4px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.precision .hero-evidence,.precision .project-window,.precision .evidence-back{transform:none!important}}
-</style><noscript><style>@media (max-width:1024px){body.precision .hud-nav{position:static;flex-wrap:wrap}body.precision .hud-nav #primaryNav{display:flex;position:static;padding:0;width:100%}body.precision .hud-nav .nav-toggle{display:none}}</style></noscript></head>
+</style><noscript><style>@media (max-width:1024px){body.precision .hud-nav{position:static;flex-wrap:wrap}body.precision .hud-nav #primaryNav{display:flex;position:static;padding:0;width:100%}body.precision .hud-nav .nav-toggle{display:none}}</style></noscript><style>
+/* Mobile header and contact panel: opaque chrome, flexible branding, compact rhythm. */
+.precision .hud-nav{background:#0a0b0e;box-shadow:0 0 0 100vmax #0a0b0e;isolation:isolate}
+.precision .site-footer .footer-primary{padding-top:20px;gap:20px 24px}
+.precision .site-footer .footer-primary::before{background:#41495b}
+.precision .footer-availability{min-width:0}
+.precision .footer-availability p{margin-top:6px;overflow-wrap:anywhere;line-height:1.55}
+.precision .footer-contact-links{padding-block:4px 12px}
+.precision .footer-contact-links a{gap:12px;min-width:0}
+.precision .footer-contact-links a b{flex:none}
+.precision .footer-contact-links a:focus-visible{outline-offset:3px}
+.precision #backToTop{width:44px;height:44px;flex:none}
+@media(max-width:1024px){
+ .precision .hud-nav{box-shadow:none;gap:12px;min-height:60px;padding-inline:5%;padding-block:6px}
+ .precision .hud-nav>.brand{flex:1 1 auto;min-width:0;gap:10px}
+ .precision .hud-nav .brand-mark{flex:0 0 36px;width:36px;line-height:36px}
+ .precision .hud-nav .brand-copy{min-width:0;overflow-wrap:anywhere}
+ .precision .hud-nav .brand-copy small{font-size:clamp(.52rem,1.7vw,.68rem);line-height:1.35;letter-spacing:.035em}
+ .precision .hud-nav .nav-toggle{flex:none;min-height:44px;padding:8px 12px}
+ .precision .hud-nav nav{background:#0a0b0e}
+ .precision .site-footer .footer-primary{grid-template-columns:minmax(0,1fr);gap:16px;margin-block:22px 14px}
+ .precision .footer-availability p{font-size:1rem}
+}
+@media(max-width:430px){
+ .precision .site-footer{padding-block:36px 20px}
+ .precision .site-footer h2{font-size:clamp(2.65rem,11.5vw,4.2rem);line-height:1.02}
+ .precision .footer-contact-links{gap:9px}
+ .precision .footer-contact-links a{min-height:62px;padding:10px 13px}
+ .precision .footer-contact-links small{font-size:.75rem}
+}
+@media(max-width:320px){
+ .precision .hud-nav{gap:8px;padding-inline:4%}
+ .precision .hud-nav>.brand{gap:7px}
+ .precision .hud-nav .brand-copy{font-size:.83rem}
+ .precision .hud-nav .nav-toggle{padding-inline:9px}
+}
+</style></head>
   <body class="precision">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="hud-nav" id="siteHeader">
