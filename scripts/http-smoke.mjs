@@ -34,6 +34,7 @@ async function getResource(resourcePath) {
   // responses, with a cache-busting query, before declaring the asset missing.
   for (let attempt = 0; attempt < 8; attempt += 1) {
     const requestUrl = new URL(url);
+    if (attempt > 0) requestUrl.searchParams.set("_smoke_retry", String(Date.now()));
     const response = await fetch(requestUrl, {
       redirect: "follow",
       cache: "no-store",
