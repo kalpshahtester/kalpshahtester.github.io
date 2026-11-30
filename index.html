@@ -68,13 +68,13 @@
   <script type="importmap">
       {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js"}}
     </script>
-  </head>
+  <style>#qa-lab input,#qa-lab select{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:.75rem;margin:.5rem 0 1rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px}#qa-lab summary{cursor:pointer;text-decoration:underline}#qa-lab :focus-visible{outline:2px solid currentColor;outline-offset:4px}#qa-lab article{min-width:0}#qa-lab [role=status]{min-height:2em}</style></head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="hud-nav" id="siteHeader">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA / WEB &amp; WORDPRESS</small></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
-      <nav id="primaryNav" aria-label="Primary navigation"><a href="#work">Work</a><a href="#approach">Process</a><a href="#responsive">Devices</a><a href="#experience">Experience</a><a href="#toolkit">Skills</a><a href="#footer-contact">Contact</a></nav>
+      <nav id="primaryNav" aria-label="Primary navigation"><a href="#work">Work</a><a href="#approach">Process</a><a href="#responsive">Devices</a><a href="#experience">Experience</a><a href="#toolkit">Skills</a><a href="#qa-lab">QA Lab</a><a href="#footer-contact">Contact</a></nav>
       <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
     </header>
     <main id="main" tabindex="-1">
@@ -186,7 +186,7 @@
         </div>
         <p>Select a certificate to view the original.</p>
       </div></div></div></section>
-      </main>
+      <section class="content-section section-wrap" id="qa-lab" aria-labelledby="lab-title"><p class="section-index">Interactive QA lab / practice demonstrations</p><div class="section-heading"><h2 id="lab-title">Think like a <em>tester.</em></h2><p>Explore sample test design and defect reporting. These exercises are simulations, not production test results.</p></div><div class="toolkit-grid"><article><h3>Boundary value analysis</h3><p>Requirement: quantity must be an integer from 1 to 10.</p><form id="qa-boundary"><label for="qa-value">Test quantity</label><input id="qa-value" type="text" inputmode="numeric" required><button class="button" type="submit">Evaluate</button><p id="qa-result" role="status"></p></form></article><article><h3>Find the defect</h3><p>Expected: an invalid password must prevent sign-in. Observed: sign-in succeeds.</p><details><summary>Reveal analysis</summary><p>Functional defect: authentication accepts invalid credentials. Potentially critical; confirm reproducibility and security impact before assigning final severity.</p></details></article><article><h3>Bug lifecycle</h3><p>Explore a typical defect workflow.</p><label for="qa-stage">Defect status</label><select id="qa-stage"><option>New</option><option>In progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select><p id="qa-stage-result" role="status">Record reproduction steps and evidence.</p></article><article><h3>Test evidence</h3><p>Explore original test cases, execution records and defect documentation.</p><a class="button" href="/projects/saucedemo.html">View project evidence →</a><p><a href="https://github.com/kalpshahtester/kalpshahtester.github.io/actions">View actual portfolio CI results →</a></p></article></div></section></main>
     <footer class="site-footer section-wrap" id="footer-contact" aria-label="Contact and portfolio footer">
   <h2>Let’s talk<br><em>about QA.</em></h2><div class="footer-primary">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA TESTER</small></span></a>
@@ -201,7 +201,13 @@
   <div class="footer-bottom"><span>KALP SHAH © <span id="year"></span></span><button id="backToTop" type="button" aria-label="Back to top">↑</button></div>
 </footer>
     <script type="module" src="/src/main.js"></script>
-  </body>
+  
+<script type="module">
+const form=document.querySelector('#qa-boundary');
+form.addEventListener('submit',event=>{event.preventDefault();const raw=document.querySelector('#qa-value').value.trim();const n=Number(raw);document.querySelector('#qa-result').textContent=/^[+-]?\\d+$/.test(raw)&&Number.isInteger(n)&&n>=1&&n<=10?'Expected: accepted.':'Expected: rejected.';});
+const stage=document.querySelector('#qa-stage');const descriptions=['Record reproduction steps and evidence.','Developer investigates the defect.','A fix is ready for verification.','Repeat original steps and check related flows.','Close only after successful verification.'];stage.addEventListener('change',()=>{document.querySelector('#qa-stage-result').textContent=descriptions[stage.selectedIndex];});
+</script>
+</body>
 </html>
 
 
