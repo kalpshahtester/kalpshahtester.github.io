@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#07111e" />
     <meta name="description" content="Kalp Shah is a Manual QA Tester for WordPress and e-commerce websites. Explore responsive testing, reproducible bug reports and case studies with original test evidence." />
     <link rel="canonical" href="https://kalpshahtester.github.io/" />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -68,8 +68,71 @@
   <script type="importmap">
       {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js"}}
     </script>
-  <style>#qa-lab input,#qa-lab select{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:.75rem;margin:.5rem 0 1rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px}#qa-lab summary{cursor:pointer;text-decoration:underline}#qa-lab :focus-visible{outline:2px solid currentColor;outline-offset:4px}#qa-lab article{min-width:0}#qa-lab [role=status]{min-height:2em}</style></head>
-  <body>
+  <style>#qa-lab input,#qa-lab select{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:.75rem;margin:.5rem 0 1rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px}#qa-lab summary{cursor:pointer;text-decoration:underline}#qa-lab :focus-visible{outline:2px solid currentColor;outline-offset:4px}#qa-lab article{min-width:0}#qa-lab [role=status]{min-height:2em}</style><style>
+/* Neon QA studio: source-preserving redesign. */
+body.qa-studio{--portfolio-paper:#07111e;--portfolio-ink:#edf7ff;--portfolio-muted:#a8bfd0;--portfolio-line:#294256;--portfolio-display:system-ui,sans-serif;--paper:#07111e;--ink:#edf7ff;--muted:#a8bfd0;--line:#294256;--green:#5fffe0;--mint:#152b3d;--dark:#050d17;--signal:#5fffe0;--gold:#5fffe0;background:radial-gradient(ellipse at 82% 5%,#172344 0,transparent 36rem),radial-gradient(ellipse at 5% 30%,#0d3437 0,transparent 40rem),#07111e;color:var(--ink);color-scheme:dark}
+.qa-studio .hud-nav{background:#081522f5;color:var(--ink);border-color:var(--line);box-shadow:0 0 0 100vmax #081522f5}
+.qa-studio .brand-mark{background:var(--green);color:#06121e;border-radius:8px}
+.qa-studio .hud-nav nav{gap:clamp(10px,1.65vw,24px);color:var(--ink)}
+.qa-studio .hud-nav nav a:hover{color:var(--green)}
+.qa-studio .nav-toggle{color:var(--ink);border-color:var(--line)}
+.qa-studio .scroll-progress{background:linear-gradient(90deg,#5fffe0,#b7a0ff)}
+.qa-studio .skip-link{background:#fff;color:#07111e}
+.qa-studio :focus-visible,.qa-studio .hero :focus-visible,.qa-studio .hud-nav :focus-visible{outline:2px solid #5fffe0;outline-offset:4px}
+.qa-studio .hero{isolation:isolate;position:relative;color:var(--ink);min-height:min(740px,84svh);gap:clamp(28px,5vw,80px)}
+.qa-studio .hero-copy,.qa-studio .hero-portrait-panel{position:relative;z-index:1}
+.qa-studio .hero h1{font:750 clamp(2.55rem,6.4vw,6.8rem)/1.01 system-ui,sans-serif;letter-spacing:-.066em}
+.qa-studio .hero h1 span+span{color:#5fffe0}
+.qa-studio .hero .kicker,.qa-studio .section-index,.qa-studio .eyebrow,.qa-studio .hero .hero-specialty{color:#5fffe0}
+.qa-studio .hero .hero-lede,.qa-studio .hero-availability{color:var(--muted)}
+.qa-studio .hero .hero-actions .button,.qa-studio .card-actions .button,.qa-studio #qa-lab .button{border:1px solid #528c9a;background:#10283b;color:var(--ink);border-radius:7px}
+.qa-studio .hero .hero-actions .button:first-child,.qa-studio .hero .hero-actions .button-accent,.qa-studio .card-actions .button-accent{background:#5fffe0;color:#07111e;border-color:#5fffe0}
+.qa-studio .hero .hero-actions .button:hover,.qa-studio .card-actions .button:hover,.qa-studio #qa-lab .button:hover{background:#c3fff3;color:#07111e;border-color:#c3fff3}
+.qa-studio .hero-portrait-panel{justify-self:center;width:min(100%,390px)}
+.qa-studio .hero .hero-portrait{border:1px solid #5fffe0;border-radius:22px;padding:8px;background:linear-gradient(150deg,#5fffe0,#183041 34%,#8d78ee);box-shadow:0 0 60px #00ffcc19,0 28px 90px #0008}
+.qa-studio .hero .profile-photo-wrap{aspect-ratio:1; border-radius:15px;background:#102538}
+.qa-studio .hero .profile-photo{object-fit:contain;object-position:center}
+.qa-studio .hero-portrait-caption{color:var(--muted);border-color:var(--line)}
+.studio-orbit{position:absolute;inset:-12%;pointer-events:none;z-index:-1;perspective:750px}
+.studio-orbit span{position:absolute;inset:4%;border:1px solid #5fffe066;border-radius:50%;transform:rotateX(60deg) rotateZ(28deg)}
+.studio-orbit span+span{inset:-2%;border-color:#b7a0ff66;transform:rotateY(55deg) rotateZ(-28deg)}
+.studio-orbit span::after{content:"";position:absolute;top:12%;left:12%;width:8px;height:8px;border-radius:50%;background:#5fffe0;box-shadow:0 0 18px #5fffe0}
+#studio-space{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.qa-studio .defect-preview h2,.qa-studio .section-heading h2,.qa-studio .editorial-profile h2,.qa-studio .device-section h2,.qa-studio .investigation h2{font-family:system-ui,sans-serif;font-weight:720;letter-spacing:-.055em}
+.qa-studio h2 em{color:#5fffe0;font:inherit}
+.qa-studio .defect-preview .hero-evidence{background:#0d2031;border-color:#31556a;box-shadow:0 20px 56px #0005}
+.qa-studio .qa-results dd{color:#5fffe0}
+.qa-studio .investigation,.qa-studio .approach-section{background:#0a1827;border-color:var(--line)}
+.qa-studio .capture-note,.qa-studio .approach-track p,.qa-studio .approach-section .section-heading p,.qa-studio .approach-track b{color:var(--muted)}
+.qa-studio .work-card,.qa-studio .work-card:nth-child(2),.qa-studio .toolkit-grid article,.qa-studio .certificate-card,.qa-studio .education-panel{background:linear-gradient(150deg,#15283b,#0b1a29);color:var(--ink);border:1px solid #29485d;border-radius:12px;box-shadow:none}
+.qa-studio .work-card::before,.qa-studio .toolkit-grid article::before{display:none}
+.qa-studio .toolkit-grid{gap:12px;border:0}
+.qa-studio .work-body h3{font-family:system-ui,sans-serif;font-weight:700}
+.qa-studio .work-card:hover,.qa-studio .certificate-card:hover{border-color:#5fffe0}
+.qa-studio .certificate-pdf-preview{background:#182e42;color:var(--ink);border-radius:6px}
+.qa-studio .certificate-card>img{background:#e9eef2;border-radius:6px}
+.qa-studio .education-panel p,.qa-studio .certificate-card small{color:var(--muted)}
+.qa-studio .timeline article,.qa-studio .device-section,.qa-studio .editorial-profile{border-color:var(--line)}
+.qa-studio .device-controls button{background:#122b3e;color:var(--ink);border-color:#42667a;border-radius:6px}
+.qa-studio .device-controls button[aria-pressed=true],.qa-studio #backToTop{background:#5fffe0;color:#07111e}
+.qa-studio .site-footer::before{background:#050d17;box-shadow:0 0 0 100vmax #050d17}
+.qa-studio .footer-contact-links a{overflow-wrap:anywhere;min-width:0}
+.qa-studio #qa-lab input,.qa-studio #qa-lab select{background:#091724;color:var(--ink);border-color:#618197}
+.qa-studio #qa-lab [role=status]{color:#5fffe0}
+@media (prefers-reduced-motion:no-preference){
+ .studio-orbit span{animation:studio-orbit-a 4.2s ease-out both}
+ .studio-orbit span+span{animation:studio-orbit-b 4.2s ease-out both}
+ .qa-studio .work-card,.qa-studio .certificate-card,.qa-studio .button{transition:transform .25s,border-color .25s,background-color .25s,box-shadow .25s}
+}
+@keyframes studio-orbit-a{from{transform:rotateX(60deg) rotateZ(-105deg)}to{transform:rotateX(60deg) rotateZ(28deg)}}
+@keyframes studio-orbit-b{from{transform:rotateY(55deg) rotateZ(105deg)}to{transform:rotateY(55deg) rotateZ(-28deg)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.qa-studio .work-card:hover,.qa-studio .certificate-card:hover{transform:translateY(-4px);box-shadow:0 16px 42px #0004}.qa-studio .button:hover{transform:translateY(-2px)}}
+@media(max-width:900px){.qa-studio .hud-nav{box-shadow:none}.qa-studio .hud-nav nav{gap:10px}.qa-studio .brand-copy small{max-width:14ch}}
+@media(max-width:760px){.qa-studio .hud-nav nav{background:#081522;color:var(--ink)}.qa-studio .hero{min-height:0;grid-template-columns:minmax(0,1fr);gap:30px}.qa-studio .hero-copy{display:block}.qa-studio .hero h1{font-size:clamp(2.15rem,9.3vw,4.5rem)}.qa-studio .hero-portrait-panel{grid-area:auto;width:min(80%,320px);justify-self:center}.qa-studio .hero-portrait-caption{display:flex}.qa-studio .hero .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}.qa-studio .hero .hero-actions .button{width:100%;justify-content:space-between}.qa-studio #studio-space{display:none}.qa-studio .studio-orbit{inset:-5%}.qa-studio .section-heading h2,.qa-studio .investigation h2{overflow-wrap:anywhere}}
+@media(max-width:430px){.qa-studio .hero .hero-specialty{margin:18px 0 10px}.qa-studio .hero .hero-actions{margin:18px 0}.qa-studio .hero .hero-portrait{padding:6px}.qa-studio .hero .profile-photo-wrap{aspect-ratio:1}.qa-studio .hero .hero-lede{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.studio-orbit span{animation:none}#studio-space{display:none}.qa-studio .button,.qa-studio .certificate-card,.qa-studio .work-card{transition:none}}
+</style></head>
+  <body class="qa-studio">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="hud-nav" id="siteHeader">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA / WEB &amp; WORDPRESS</small></span></a>
@@ -79,6 +142,7 @@
     </header>
     <main id="main" tabindex="-1">
       <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+        <canvas id="studio-space" aria-hidden="true"></canvas>
         <div class="hero-copy">
           <p class="kicker">Kalp Shah <span>/</span> Gujarat, India</p>
           <h1 id="hero-title"><span>Find the edge.</span><span>Protect the<br class="hero-break"> experience.</span></h1>
@@ -87,7 +151,7 @@
           <div class="hero-actions"><a class="button magnetic" href="#investigation">See a defect walkthrough <b>→</b></a><a class="button button-accent magnetic resume-download-button" id="resumeDownloadButton" href="/Kalp%20Shah%20Manual%20Tester%20Resume.pdf" download="Kalp-Shah-Manual-QA-Tester-Resume.pdf" aria-label="Download Resume. Kalp Shah’s Manual QA Tester résumé (PDF).">Download Resume <b>↓</b></a><a class="button hero-linkedin" href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer" aria-label="View Kalp Shah’s LinkedIn profile">LinkedIn profile <b>→</b></a></div>
           <p class="hero-availability">Open to QA roles in Ahmedabad or remote</p>
         </div>
-        <div class="hero-portrait-panel">
+        <div class="hero-portrait-panel"><div class="studio-orbit" aria-hidden="true"><span></span><span></span></div>
           <figure class="hero-portrait">
             <picture class="profile-photo-wrap"><img class="profile-photo" src="/Kalp%20Shah%20Profile%20Photo.png" alt="Portrait of Kalp Shah, Manual QA Tester" width="768" height="768" fetchpriority="high" loading="eager" decoding="async" /></picture>
           </figure>
@@ -207,7 +271,28 @@ const form=document.querySelector('#qa-boundary');
 form.addEventListener('submit',event=>{event.preventDefault();const raw=document.querySelector('#qa-value').value.trim();const n=Number(raw);document.querySelector('#qa-result').textContent=/^[+-]?\\d+$/.test(raw)&&Number.isInteger(n)&&n>=1&&n<=10?'Expected: accepted.':'Expected: rejected.';});
 const stage=document.querySelector('#qa-stage');const descriptions=['Record reproduction steps and evidence.','Developer investigates the defect.','A fix is ready for verification.','Repeat original steps and check related flows.','Close only after successful verification.'];stage.addEventListener('change',()=>{document.querySelector('#qa-stage-result').textContent=descriptions[stage.selectedIndex];});
 </script>
-</body>
+<script>
+(() => {
+  const canvas=document.getElementById('studio-space');
+  const query=matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  if(!canvas || !query.matches) return;
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  const hero=canvas.parentElement;
+  const points=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  let width=0,height=0,frame=0,start=null;
+  function resize(){const box=hero.getBoundingClientRect();width=box.width;height=box.height;const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function cube(cx,cy,size,a,color){const c=Math.cos(a),s=Math.sin(a),b=a*.65;const p=points.map(([x,y,z])=>{const xx=x*c-z*s,zz=x*s+z*c,yy=y*Math.cos(b)-zz*Math.sin(b),depth=y*Math.sin(b)+zz*Math.cos(b),scale=3/(5+depth);return[cx+xx*size*scale,cy+yy*size*scale]});ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();for(const [i,j] of edges){ctx.moveTo(...p[i]);ctx.lineTo(...p[j])}ctx.stroke();}
+  function draw(t){ctx.clearRect(0,0,width,height);cube(width*.14,height*.19,Math.min(width*.12,160),t,'#5fffe04a');cube(width*.88,height*.75,Math.min(width*.2,245),-t*.75,'#b7a0ff55');cube(width*.56,height*.12,Math.min(width*.065,90),t*.6,'#5fffe03b');}
+  function tick(now){if(!query.matches||document.hidden)return;start??=now;const elapsed=Math.min(now-start,4200);draw(.35+elapsed*.00055);if(elapsed<4200)frame=requestAnimationFrame(tick);}
+  resize();draw(.35);
+  frame=requestAnimationFrame(tick);
+  addEventListener('resize',()=>{resize();draw(2.66)},{passive:true});
+  query.addEventListener('change',()=>{cancelAnimationFrame(frame);ctx.clearRect(0,0,width,height)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame)});
+})();
+</script></body>
 </html>
 
 
