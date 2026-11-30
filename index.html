@@ -199,7 +199,94 @@ body.precision{--portfolio-paper:#0a0b0e;--portfolio-ink:#f5f6f9;--portfolio-mut
 }
 @media(max-width:430px){.precision .hero h1{font-size:clamp(2.25rem,10.9vw,3.2rem)}.precision .hero .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}.precision .hero .hero-actions .button{width:100%;justify-content:space-between}.precision .hero .hero-specialty{margin:14px 0 10px}.precision .hero .profile-photo-wrap{aspect-ratio:1}.precision .hero .hero-portrait{padding:0}.precision .hero-portrait-panel{width:min(100%,290px)}.precision #qa-lab .lab-grid{grid-template-columns:minmax(0,1fr)}.precision .device-stage{min-height:235px}.hero-index{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.precision .hero-evidence,.evidence-back,.project-window{transform:none!important}.precision .button,.precision .certificate-card{transition:none}}
-</style></head>
+</style><style>
+/* Visual QA corrections: keep Precision, improve layout and legibility. */
+.precision .hud-nav{min-height:68px;gap:18px}
+.precision .hud-nav nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
+.precision .brand-copy small{font-size:.69rem;max-width:none}
+.precision .hero{min-height:0;padding-block:clamp(32px,5vw,78px) 20px;row-gap:24px}
+.precision .hero h1{font-size:clamp(2.65rem,5.9vw,6.65rem);line-height:1.03}
+.precision .hero h1 span{overflow-wrap:normal}
+.precision .hero .hero-actions .button:first-child{background:#c2cfff;color:#0a0b0e}
+.precision .hero .hero-actions .button-accent{background:#161a23;color:#f5f6f9;border-color:#76819c}
+.precision .hero .hero-actions .button-accent:hover{background:#fff;color:#0a0b0e}
+.precision .hero-portrait-panel{width:min(100%,440px);padding:clamp(12px,2vw,24px)}
+.precision .hero-index{margin-top:0;padding-top:12px}
+.precision .qa-results{padding-block:8px 36px}
+.precision .content-section,.precision .defect-preview,.precision .investigation,.precision .device-section{padding-block:clamp(40px,5.2vw,82px)}
+.precision .section-heading{margin-bottom:clamp(20px,3vw,42px)}
+.precision .section-heading>p,.precision .defect-preview-copy>p:last-child,.precision .investigation-intro,.precision .work-body>p,.precision .device-section p,.precision .editorial-profile p,.precision .timeline p,.precision .timeline ul,.precision .skill-list,.precision .approach-track p,.precision #qa-lab article p{font-size:clamp(.95rem,1.25vw,1.05rem);line-height:1.65}
+.precision .section-index,.precision .eyebrow,.precision .work-folio>span,.precision .portrait-file-label,.precision .hero-index{font-size:.75rem;line-height:1.5;letter-spacing:.065em}
+.precision .investigation-layout{align-items:start}
+.precision .inspection-stage{width:100%;min-width:0;margin:0;align-self:start}
+.precision .inspection-steps{min-width:0}
+.precision .inspection-steps article{min-height:0;padding:24px 0;scroll-margin-top:24px}
+.precision .inspection-steps h3{margin-block:8px 12px}
+.precision .inspection-steps p:not(.eyebrow){margin-bottom:12px}
+.precision .inspection-links a,.precision .capture-note,.precision .inspection-steps article>a{font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.precision .comparison-image{width:min(100%,300px);height:auto}
+.precision .case-chapters a{font-size:.875rem}
+.precision .case-chapters a:focus-visible{outline-offset:-3px}
+.precision .work-card .work-body{height:100%;gap:12px}
+.precision .work-card .project-window{aspect-ratio:16/10;min-width:0}
+.precision .window-bar{font-size:.75rem;flex:none}
+.precision .work-card .card-actions{margin-top:auto}
+.precision .approach-track article{gap:5px 12px;padding:20px 12px}
+.precision .device-section #device-dimensions{grid-column:2;text-align:center;margin-top:-12px;color:#d3d9e7;font:600 .9rem/1.5 var(--mono)}
+.precision .device-model[data-mode="mobile"] .device-grid{grid-template-columns:1fr}
+.precision .device-model[data-mode="tablet"] .device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.precision .editorial-profile{padding-block:24px 36px}
+.precision .toolkit-grid article{padding:20px clamp(12px,1.7vw,24px)}
+.precision .certificate-grid{gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.precision .certificate-card{min-width:0;padding:14px}
+.precision .certificate-card>img,.precision .certificate-pdf-preview{height:clamp(130px,13vw,175px)}
+.precision .certificate-card small{font-size:.72rem;line-height:1.5}
+.precision #qa-lab label,.precision #qa-lab summary{font-size:.95rem}
+.precision #qa-lab input,.precision #qa-lab select{min-height:48px;font-size:1rem}
+.precision #qa-lab .button{color:#f5f6f9}
+.precision #qa-lab [role=status]{min-height:1.5em}
+.precision .site-footer{padding-block:clamp(42px,6vw,75px) 24px}
+.precision .footer-contact-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.precision .footer-contact-links a{display:flex;justify-content:space-between;align-items:center;border:1px solid #41495b;padding:14px;margin:0;text-decoration:none;min-height:68px}
+.precision .footer-contact-links a span{min-width:0}
+.precision .footer-contact-links small{display:block;font-size:.72rem;line-height:1.5;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.precision .footer-contact-links a:hover{border-color:#aebdff;background:#1a2030}
+@media(min-width:761px){
+ .precision .investigation-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+}
+@media(min-width:761px) and (min-height:601px) and (prefers-reduced-motion:no-preference){
+ .precision .inspection-stage{position:sticky;top:92px}
+ .precision .inspection-steps article{min-height:clamp(220px,34vh,325px)}
+}
+@media(min-width:761px) and (max-height:600px),(min-width:761px) and (prefers-reduced-motion:reduce){
+ .precision .inspection-stage{position:static}
+}
+@media(max-width:1024px){
+ .precision .hud-nav{width:100%;padding-inline:5%;box-shadow:none;clip-path:none;min-height:60px}
+ .precision .hud-nav .nav-toggle{display:inline-flex;min-height:44px}
+ .precision .hud-nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-wrap:wrap;padding:12px 5%;background:#0a0b0e;border-bottom:1px solid #41495b}
+ .precision .hud-nav nav.open{display:flex;max-height:calc(100dvh - 60px);overflow:auto}
+ .precision .hud-nav nav a{padding-inline:10px}
+ .precision .footer-contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .precision .hero h1{font-size:clamp(2.65rem,11vw,5.2rem)}
+ .precision .hero{padding-block:32px 20px;gap:24px}
+ .precision .investigation-layout{display:block}
+ .precision .inspection-stage{position:static;margin:0 0 22px}
+ .precision .device-section #device-dimensions{grid-column:1;margin:0}
+ .precision .case-chapters a{font-size:.8rem}
+ .precision .certificate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+}
+@media(max-width:430px){
+ .precision .hero h1{font-size:clamp(2.25rem,10.7vw,3rem)}
+ .precision .hero h1 br{display:none}
+ .precision .hero-portrait-panel{width:min(100%,300px)}
+ .precision .footer-contact-links{grid-template-columns:minmax(0,1fr)}
+ .precision .case-chapters a{font-size:.72rem;padding-inline:4px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.precision .hero-evidence,.precision .project-window,.precision .evidence-back{transform:none!important}}
+</style><noscript><style>@media (max-width:1024px){body.precision .hud-nav{position:static;flex-wrap:wrap}body.precision .hud-nav #primaryNav{display:flex;position:static;padding:0;width:100%}body.precision .hud-nav .nav-toggle{display:none}}</style></noscript></head>
   <body class="precision">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="hud-nav" id="siteHeader">
@@ -348,7 +435,11 @@ const stage=document.querySelector('#qa-stage');const descriptions=['Record repr
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});motion.addEventListener('change',schedule);schedule();
  const links=[...document.querySelectorAll('.case-chapters a')];const targets=links.map(a=>document.getElementById(a.hash.slice(1)));
  function highlight(i){links.forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
- if('IntersectionObserver' in window){const o=new IntersectionObserver(entries=>{const active=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(active)highlight(targets.indexOf(active.target))},{rootMargin:'-15% 0px -35% 0px',threshold:0});targets.forEach(t=>o.observe(t))}
+ let activeFrame=0;
+ function updateChapter(){activeFrame=0;const top=Math.min(innerHeight*.38,260);let active=0;for(let i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<=top)active=i;}highlight(active);}
+ function scheduleChapter(){if(!activeFrame)activeFrame=requestAnimationFrame(updateChapter);}
+ links.forEach((a,i)=>a.addEventListener('click',()=>highlight(i)));
+ addEventListener('scroll',scheduleChapter,{passive:true});addEventListener('resize',scheduleChapter,{passive:true});scheduleChapter();
 })();
 </script></body>
 </html>
