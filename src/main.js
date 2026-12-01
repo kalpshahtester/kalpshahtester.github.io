@@ -141,18 +141,7 @@ for (const button of deviceButtons) {
   });
 }
 
-const ruleTargets = [
-  ".defect-preview-copy",
-  ".qa-results dl > div",
-  ".editorial-profile",
-  ".investigation .inspection-steps article",
-  ".work-card",
-  ".approach-track article",
-  ".device-section",
-  ".timeline article",
-  ".toolkit-grid article",
-  ".footer-primary"
-].join(", ");
+const ruleTargets = ".inspection-steps article, .footer-primary";
 let motionLoading = false;
 
 async function mountPortfolioMotion() {
@@ -177,17 +166,7 @@ async function mountPortfolioMotion() {
         });
       }
 
-      const revealTargets = [
-        ".qa-results dd",
-        ".editorial-profile h2",
-        ".work-body",
-        ".approach-track b",
-        ".timeline time",
-        ".education-panel",
-        ".toolkit-grid h3",
-        ".certificate-card",
-        ".site-footer h2"
-      ].join(", ");
+      const revealTargets = ".work-body, .education-panel, .site-footer h2";
       for (const target of document.querySelectorAll(revealTargets)) {
         gsap.fromTo(target, { y: 12 }, {
           y: 0,

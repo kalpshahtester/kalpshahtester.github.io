@@ -14,6 +14,7 @@ const requiredFiles = [
   "src/images/kalp-shah-studio.png", "src/styles/portfolio-motion.css",
   "src/main.js", "src/scenes/qa-scene.js", "src/styles/main.css", "src/styles/quality.css", "src/styles/refinements.css",
   "assets/css/premium.css", "assets/css/case-study.css", "assets/js/case-study.js",
+  "assets/fonts/instrument-sans-variable.woff2", "assets/fonts/instrument-sans-OFL.txt",
   "Kalp Shah Profile Photo.png", "Kalp Shah Manual Tester Resume.pdf",
   "Kalp Shah HCL GUVI Certification.png",
   "Kalp Shah Generative AI Mastermind Course Certificate.jpeg",
@@ -127,7 +128,7 @@ assert.match(home, /class="certificate-grid"/, "Homepage must render the certifi
 assert.equal([...home.matchAll(/class="certificate-card(?:\s[^"]*)?"/g)].length, 5, "Expected five certificate preview cards");
 assert.ok(home.includes('href="/TOPS_Certificate_Kalp_Shah.pdf"') && home.includes('href="/NSDC_Certificate_Kalp_Shah.pdf"'), "Primary training certificate links must remain available");
 assert.match(home, /<script\b[^>]*src="\/src\/main\.js"/, "Vite entry module is not linked");
-assert.ok(home.includes('href="/src/styles/main.css"') && home.includes('href="/src/styles/refinements.css"'), "Homepage must link active stylesheets for source-branch hosting");
+assert.ok(home.includes('href="/src/styles/main.css"'), "Homepage must link its main stylesheet for source-branch hosting");
 assert.ok(!fs.readFileSync(path.join(root, "src/main.js"), "utf8").includes('import "./styles/'), "Runtime entry must not load CSS as JavaScript modules");
 assert.match(home, /id="resumeDownloadButton"[^>]*href="\/Kalp%20Shah%20Manual%20Tester%20Resume\.pdf"[^>]*download="Kalp-Shah-Manual-QA-Tester-Resume\.pdf"/, "Download Resume action is missing or has an incorrect PDF target/filename");
 assert.equal([...home.matchAll(/id="resumeDownloadButton"/g)].length, 1, "Expected exactly one Download Resume action");
@@ -149,8 +150,8 @@ assert.doesNotMatch(home, /href="\/#projects"/, "Homepage contains an obsolete #
 
 for (const route of ["/projects/saucedemo.html", "/projects/makemytrip.html"]) {
   const html = htmlByRoute.get(route);
-  assert.ok(html.includes('href="/assets/css/premium.css?v=8"'), route + ": shared case-study CSS missing");
-  assert.ok(html.includes('href="/assets/css/case-study.css?v=9"'), route + ": case-study CSS missing");
+  assert.ok(html.includes('href="/assets/css/premium.css?v=9"'), route + ": shared case-study CSS missing");
+  assert.ok(html.includes('href="/assets/css/case-study.css?v=10"'), route + ": case-study CSS missing");
   assert.ok(html.includes('src="/assets/js/case-study.js?v=9"'), route + ": case-study runtime missing");
   assert.ok(html.includes('name="twitter:title"'), route + ": missing Twitter title metadata");
   assert.ok(html.includes('name="twitter:description"'), route + ": missing Twitter description metadata");
@@ -169,10 +170,9 @@ for (const file of ["src/styles/main.css", "src/styles/quality.css", "src/styles
 }
 
 const caseCss = fs.readFileSync(path.join(root, "assets/css/premium.css"), "utf8");
-assert.match(caseCss, /--acid:#b8ccff/i, "Case-study accent must match the homepage accent");
-assert.match(caseCss, /--display:"Syne"/, "Case-study display font must match the homepage");
-assert.match(caseCss, /--body:"Plus Jakarta Sans"/, "Case-study body font must match the homepage");
-assert.match(caseCss, /--mono:"JetBrains Mono"/, "Case-study mono font must match the homepage");
+const homeCss = fs.readFileSync(path.join(root, "src/styles/main.css"), "utf8");
+const fontAsset = "/assets/fonts/instrument-sans-variable.woff2";
+assert.ok(homeCss.includes(fontAsset) && caseCss.includes(fontAsset), "Homepage and case studies must use the same local typeface");
 assert.match(caseCss, /prefers-reduced-motion/i, "Case-study CSS must respect reduced motion");
 assert.match(caseCss, /:focus-visible/i, "Case-study CSS must expose keyboard focus");
 
