@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 const baseURL = (process.env.BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
-  { path: "/", heading: "Find the edge." },
+  { path: "/", heading: "Manual QA for the web." },
   { path: "/projects/saucedemo.html", heading: "Testing the" },
   { path: "/projects/makemytrip.html", heading: "Travel journeys" }
 ];
@@ -19,6 +19,7 @@ const localAssets = new Set([
   "/assets/favicon-16x16.png",
   "/assets/favicon-32x32.png",
   "/assets/apple-touch-icon.png",
+  "/assets/fonts/instrument-sans-variable.woff2",
   "/robots.txt",
   "/sitemap.xml"
 ]);
@@ -67,7 +68,8 @@ for (const page of pages) {
   assert.equal(result.status, 200, page.path + " should return HTTP 200");
   assert.match(result.contentType, /text\/html/i, page.path + " should be served as HTML");
   const heading = result.text.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "";
-  assert.ok(heading.replace(/<[^>]+>/g, " ").includes(page.heading), page.path + " primary heading is missing");
+  const headingText = heading.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  assert.ok(headingText.includes(page.heading), page.path + " primary heading is missing");
   if (page.path === "/") {
     assert.match(result.text, /<a\b(?=[^>]*id="resumeDownloadButton")(?=[^>]*download="Kalp-Shah-Manual-QA-Tester-Resume\.pdf")[^>]*>Download Resume/i, "Homepage Download Resume action is missing");
     assert.doesNotMatch(result.text, /View Resume|resumeViewButton|resume-view-button/i, "Homepage must contain only the Download Resume action, not View Resume");
@@ -92,6 +94,7 @@ const mimeRules = [
   { suffix: ".js", pattern: /javascript|ecmascript/i },
   { suffix: ".png", pattern: /image\/png/i },
   { suffix: ".webp", pattern: /image\/webp/i },
+  { suffix: ".woff2", pattern: /(?:font\/woff2|application\/font-woff)/i },
   { suffix: ".jpeg", pattern: /image\/jpeg/i },
   { suffix: ".svg", pattern: /image\/svg\+xml/i },
   { suffix: ".ico", pattern: /image\/x-icon|image\/vnd\.microsoft\.icon/i },

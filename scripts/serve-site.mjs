@@ -16,7 +16,7 @@ const contentTypes = {
   ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
-  ".webp": "image/webp",
+  ".woff2": "font/woff2",
   ".pdf": "application/pdf",
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8"

@@ -10,6 +10,7 @@ const required = [
   "assets/css/premium.css",
   "assets/css/case-study.css",
   "assets/js/case-study.js",
+  "assets/fonts/instrument-sans-variable.woff2",
   "Kalp Shah Profile Photo.png",
   "assets/images/kalp-shah-profile-320.webp",
   "assets/images/kalp-shah-profile-640.webp",

@@ -3,20 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0b0e" />
+    <meta name="theme-color" content="#f8f8f7" />
     <meta name="description" content="Kalp Shah is a Manual QA Tester for WordPress and e-commerce websites. Explore responsive testing, reproducible bug reports and case studies with original test evidence." />
     <link rel="canonical" href="https://kalpshahtester.github.io/" />
     <link rel="stylesheet" href="/src/styles/main.css" />
-
-    <link rel="stylesheet" href="/src/styles/refinements.css" />
-    <link rel="stylesheet" href="/src/styles/qa-portfolio.css" />
-    <link rel="stylesheet" href="/src/styles/portfolio-motion.css" />
     <noscript>
       <style>
         #main .evidence-switch[hidden], #main .device-controls, #footer-contact #backToTop { display: none; }
-        @media (max-width: 760px) {
+        @media (max-width: 1024px) {
           header.hud-nav { position: static; flex-wrap: wrap; }
-          .hud-nav #primaryNav { position: static; display: flex; width: 100%; padding-inline: 0; }
+          .hud-nav #primaryNav { position: static; display: flex; width: 100%; padding: 0; border: 0; box-shadow: none; }
           header.hud-nav .nav-toggle { display: none; }
         }
       </style>
@@ -68,293 +64,8 @@
   <script type="importmap">
       {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js"}}
     </script>
-  <style>#qa-lab input,#qa-lab select{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:.75rem;margin:.5rem 0 1rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px}#qa-lab summary{cursor:pointer;text-decoration:underline}#qa-lab :focus-visible{outline:2px solid currentColor;outline-offset:4px}#qa-lab article{min-width:0}#qa-lab [role=status]{min-height:2em}</style><style>
-/* PRECISION / visual testing portfolio. All interactive evidence remains real. */
-body.precision{--portfolio-paper:#0a0b0e;--portfolio-ink:#f5f6f9;--portfolio-muted:#aab0bd;--portfolio-line:#353943;--portfolio-display:system-ui,sans-serif;--paper:#0a0b0e;--ink:#f5f6f9;--muted:#aab0bd;--line:#353943;--green:#aebdff;--mint:#22283a;--dark:#101218;--signal:#aebdff;--gold:#aebdff;background:var(--paper);color:var(--ink);color-scheme:dark}
-.precision .section-wrap,.precision .site-footer,.precision .hud-nav{width:min(1320px,90%)}
-.precision .hud-nav{min-height:72px;background:#0a0b0ef5;box-shadow:0 0 0 100vmax #0a0b0ef5;border-color:#353943;gap:16px;color:var(--ink)}
-.precision .brand{flex-shrink:0}.precision .brand-mark{border:1px solid #656d87;background:#181c27;border-radius:8px;color:#f5f6f9}.precision .brand-mark span{color:#aebdff}
-.precision .hud-nav nav{gap:clamp(12px,2vw,28px)}.precision .hud-nav nav a{font-size:.82rem;color:#cdd1db}.precision .hud-nav nav a:hover{color:#fff}
-.precision .scroll-progress{background:#aebdff;height:2px}.precision .nav-toggle{color:var(--ink);border-color:#626a7a}
-.precision :focus-visible,.precision .hero :focus-visible,.precision .hud-nav :focus-visible{outline:3px solid #b9c7ff;outline-offset:4px}
-.precision .skip-link{background:#fff;color:#0a0b0e}
-.precision .hero{position:relative;isolation:isolate;min-height:min(690px,80svh);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5.5vw,85px);padding-block:clamp(44px,7vw,96px) 30px;align-items:center;color:var(--ink)}
-.precision .hero-copy{min-width:0;position:relative;z-index:1}
-.precision .hero h1{font:720 clamp(3.1rem,6.25vw,7.2rem)/.99 system-ui,sans-serif;letter-spacing:-.07em;margin:22px 0 28px}
-.precision .hero h1 span+span{color:#aebdff}
-.precision .hero .kicker{color:#c9d4ff;font:600 .73rem/1.5 var(--mono);letter-spacing:.075em;display:flex;gap:8px;align-items:center}
-.availability-dot{display:inline-block;width:8px;height:8px;background:#8be3b4;border-radius:50%;flex:none}
-.precision .hero .hero-specialty{color:var(--ink);font:650 clamp(1rem,1.8vw,1.4rem)/1.4 system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 14px}
-.precision .hero .hero-lede{color:var(--muted);font-size:clamp(.95rem,1.35vw,1.08rem);max-width:48ch}
-.precision .hero .hero-availability{color:#aab0bd;font-size:.8rem}
-.precision .hero .hero-actions{gap:9px;margin-block:24px 14px}
-.precision .hero .hero-actions .button,.precision .card-actions .button,.precision #qa-lab .button{border:1px solid #626b83;color:var(--ink);background:#161a23;border-radius:6px;min-height:48px;padding-inline:15px}
-.precision .hero .hero-actions .button:first-child,.precision .hero .hero-actions .button-accent,.precision .card-actions .button-accent{color:#0a0b0e;background:#c2cfff;border-color:#c2cfff}
-.precision .hero .hero-actions .button:hover,.precision .card-actions .button:hover,.precision #qa-lab .button:hover{color:#0a0b0e;background:#fff;border-color:#fff}
-.precision .hero-portrait-panel{position:relative;isolation:isolate;width:min(100%,475px);justify-self:end;padding:24px 24px 14px;border:1px solid #42495d;background:#12151d;min-width:0}
-.portrait-grid{position:absolute;inset:0;z-index:-1;background:linear-gradient(#8c9abe17 1px,transparent 1px),linear-gradient(90deg,#8c9abe17 1px,transparent 1px);background-size:28px 28px}
-.portrait-file-label,.hero-index{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font:600 .68rem/1.4 var(--mono);letter-spacing:.07em}
-.portrait-file-label{color:#bec8e4;margin-bottom:14px}
-.precision .hero .hero-portrait{background:#252b37;border:1px solid #626a81;padding:0;box-shadow:0 20px 40px #0005;overflow:hidden}
-.precision .hero .profile-photo-wrap{aspect-ratio:1;background:#252b37}
-.precision .hero .profile-photo{object-fit:contain;object-position:center}
-.precision .hero-portrait-caption{color:#c2c8d6;border-color:#42495d}
-.hero-index{grid-column:1/-1;border-top:1px solid #353943;padding-top:16px;color:#aab0bd;margin-top:0}
-.hero-index a{color:#c2cfff;text-decoration:none}.hero-index a:hover{text-decoration:underline}
-.precision .qa-results{padding-block:12px 68px}
-.precision .qa-results h2{color:#c4c9d5}.precision .qa-results dl{border-color:#414656}
-.precision .qa-results dl>div{padding-block:18px}
-.precision .qa-results dl>div::before{display:none}
-.precision .qa-results dd{font:720 clamp(2.15rem,4.8vw,4.9rem)/1 system-ui,sans-serif;color:#f5f6f9;letter-spacing:-.06em}
-.precision .qa-results dt{color:var(--muted)}
-.precision .section-index,.precision .eyebrow,.precision .hero .section-index{color:#aebdff;font-size:.72rem;letter-spacing:.12em}
-.precision .defect-preview{padding-block:clamp(52px,7vw,96px);grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
-.precision .defect-preview h2,.precision .section-heading h2,.precision .investigation h2,.precision .device-section h2,.precision .editorial-profile h2{font:700 clamp(2.35rem,5.4vw,5.4rem)/1.02 system-ui,sans-serif;letter-spacing:-.065em}
-.precision h2 em{font:inherit;color:#aebdff}
-.evidence-deck{position:relative;min-width:0;padding:14px 10px 10px 0;isolation:isolate;perspective:1100px}
-.evidence-back{position:absolute;inset:0 0 20px 20px;display:flex;justify-content:space-between;gap:8px;padding:6px 10px;background:#313c57;border:1px solid #65769e;color:#e3eaff;z-index:-1;font:600 .54rem/1.2 var(--mono);transform:translateY(var(--case-lift,0px)) rotate(-1deg)}
-.precision .defect-preview .hero-evidence{background:#141923;border:1px solid #555e77;box-shadow:0 24px 60px #0006;border-radius:10px;transform:rotateX(var(--case-pitch,0deg)) rotateY(var(--case-yaw,0deg))}
-.precision .evidence-heading{color:#e3eaff;border-color:#41495b}.precision .defect-status{background:#303a55;color:#dce5ff}
-.precision .hero-evidence figcaption a,.precision .hero-evidence small{color:#dce5ff}
-.precision .hero-evidence-link{border-radius:4px}.precision .defect-preview .hero-evidence-link img{object-fit:contain;background:#fff}
-.precision .investigation{background:#11141b;border-block:1px solid #353943;color:var(--ink);padding-block:clamp(50px,7vw,92px)}
-.precision .investigation-intro,.precision .capture-note{color:var(--muted)}
-.case-chapters{display:flex;gap:0;margin-top:24px;border-block:1px solid #41495b}
-.case-chapters a{flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:14px 12px;color:#b9c2d5;text-decoration:none;font:600 .85rem/1.4 system-ui,sans-serif;border-bottom:3px solid transparent;min-height:48px}
-.case-chapters a span{font:600 .7rem var(--mono)}.case-chapters a[aria-current=location]{color:#fff;border-color:#aebdff;background:#1a2030}
-.precision .investigation-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:26px}
-.precision .inspection-stage{background:#0a0c11;border:1px solid #454c60;border-radius:8px;top:100px;min-width:0}
-.precision .inspection-steps article{min-height:clamp(210px,36vh,345px);border-color:#41495b;padding-block:20px}
-.precision .inspection-steps h3{font-size:clamp(1.4rem,2.6vw,2.6rem)}
-.precision .comparison-image{max-width:240px}
-.precision .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,42px)}
-.precision .work-card,.precision .work-card:nth-child(2){background:transparent;border:0;border-radius:0;overflow:visible;min-width:0}
-.precision .work-card::before{display:none}.precision .work-body{display:flex;flex-direction:column;gap:10px;padding:0;min-width:0}
-.precision .work-body h3{font:700 clamp(2rem,3.8vw,4rem)/1.1 system-ui,sans-serif;letter-spacing:-.06em;margin:0}
-.work-folio{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;min-width:0}
-.work-folio>span{font:600 .64rem/1.4 var(--mono);color:#aab0bd;letter-spacing:.03em}
-.project-window{aspect-ratio:16/10;border:1px solid #41495b;border-radius:8px;background:#1b2130;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 36px #0004}
-.window-bar{display:flex;align-items:center;gap:5px;padding:10px 12px;color:#dce5ff;font:600 .62rem var(--mono);background:#1b2130}
-.window-bar i{width:7px;height:7px;border-radius:50%;background:#6b7896}
-.project-window img{display:block;min-height:0;flex:1;width:100%;height:100%;object-fit:contain;background:white}
-.travel-window{background:#19243d}
-.travel-diagram{display:grid;flex:1;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);place-content:center;align-items:center;gap:12px;padding:15px;text-align:center;background:repeating-linear-gradient(0deg,#273450 0 1px,transparent 1px 25px),repeating-linear-gradient(90deg,#273450 0 1px,transparent 1px 25px)}
-.travel-diagram>span:not(.route-line){padding:12px 6px;background:#253453;border:1px solid #6a7ca6;color:#e3eaff;font:700 clamp(.64rem,1.3vw,.95rem) var(--mono)}
-.route-line{color:#c2cfff;font-size:1.4rem}
-.travel-steps{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
-.travel-steps span{border:1px solid #536381;padding:6px;color:#dce5ff;font-size:.75rem}
-.precision .tag-row span{color:#d9e1fa;background:#242c40}
-.precision .card-actions{margin-top:auto;padding-top:12px;flex-wrap:wrap}
-.precision .approach-section{background:#171c2b;color:var(--ink);padding-block:clamp(52px,7vw,90px)}
-.precision #approach .section-index,.precision .approach-track b{color:#aebdff}
-.precision .approach-section .section-heading p,.precision .approach-track p{color:#c2c8d6}
-.precision .approach-track article{border-color:#48516a;background:transparent;color:var(--ink)}
-.precision .device-section{padding-block:clamp(52px,7vw,96px);grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.precision .device-stage{background-color:#1b2231;min-height:clamp(250px,32vw,420px);border:1px solid #41495b;border-radius:10px}
-.precision .device-model{border-color:#77829c;background:#f3f5fa;box-shadow:14px 18px 0 #080b13}
-.precision .device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:none}
-.precision .device-grid span{background:#c4cce0;border-radius:3px}
-.precision .device-controls button{background:#171c28;color:#f5f6f9;border-color:#626b83;border-radius:5px}
-.precision .device-controls button[aria-pressed=true]{background:#c2cfff;color:#0a0b0e}
-.precision .experience-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
-.precision .timeline article{border-color:#353943;padding:20px 0}
-.precision .timeline time,.precision .subsection-heading>span{color:#aebdff}
-.precision .education-panel{background:#1c2232;color:var(--ink);border:1px solid #41495b;box-shadow:none;border-radius:8px}
-.precision .education-panel p{color:#c2c8d6}
-.precision .editorial-profile{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);padding-block:32px 48px;gap:24px}
-.precision .editorial-profile h2{font-size:clamp(1.85rem,3.6vw,3.5rem);margin-bottom:12px}
-.precision .toolkit-grid{gap:0;border-bottom:1px solid #41495b}
-.precision .toolkit-grid article{background:transparent;border:0;border-top:1px solid #41495b;border-right:1px solid #41495b;border-radius:0;min-width:0}
-.precision .toolkit-grid article>span{color:#aebdff}
-.precision .certificate-card{background:#171c28;border-color:#41495b;border-radius:6px;color:var(--ink)}
-.precision .certificate-card>img{background:#e4e7ee}.precision .certificate-pdf-preview{background:#283451;color:#fff}
-.precision .certificate-card small{color:#bec8df}
-.precision #qa-lab .lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}
-.precision #qa-lab .lab-grid article{background:#141923;border:1px solid #41495b;border-radius:8px;padding:clamp(14px,2.5vw,28px)}
-.precision #qa-lab input,.precision #qa-lab select{background:#0a0d14;color:var(--ink);border-color:#687692}
-.precision #qa-lab [role=status]{color:#c2cfff}
-.precision .site-footer::before{background:#11141b;box-shadow:0 0 0 100vmax #11141b}
-.precision .site-footer h2{font:700 clamp(3.2rem,9vw,9rem)/.96 system-ui,sans-serif;letter-spacing:-.075em}
-.precision .site-footer h2 em{color:#aebdff}.precision #backToTop{background:#c2cfff;color:#0a0b0e}
-.precision .footer-contact-links a{overflow-wrap:anywhere;min-width:0;color:#e5e9f2}
-@media(prefers-reduced-motion:no-preference){
- .precision .button,.precision .certificate-card{transition:background-color .22s,color .22s,border-color .22s,transform .22s}
- .project-window{transform:perspective(1100px) rotateX(var(--project-pitch,0deg));transform-origin:center;transition:box-shadow .25s}
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.precision .button:hover{transform:translateY(-2px)}.project-window:hover{box-shadow:0 24px 48px #0008}}
-@media(max-width:900px){.precision .hud-nav{box-shadow:none}.precision .hud-nav nav{gap:10px}.precision .brand-copy small{max-width:14ch}.precision .hero-portrait-panel{padding:14px}}
-@media(max-width:760px){
- .precision .hud-nav{width:100%;min-height:60px;box-shadow:none}.precision .hud-nav nav{background:#0a0b0e;color:var(--ink)}
- .precision .hero,.precision .defect-preview,.precision .device-section,.precision .experience-layout,.precision .editorial-profile{grid-template-columns:minmax(0,1fr);gap:26px}
- .precision .hero{min-height:0;padding-block:36px 20px}
- .precision .hero-copy{display:block}.precision .hero h1{font-size:clamp(2.8rem,11vw,5.2rem);margin:16px 0 20px}
- .precision .hero-portrait-panel{grid-area:auto;justify-self:center;width:min(100%,360px)}
- .precision .hero-portrait-caption{display:flex}.precision .hero .hero-actions{display:flex;flex-wrap:wrap;margin:20px 0}
- .precision .hero .hero-actions .button{width:auto;max-width:100%}
- .precision .work-grid{grid-template-columns:minmax(0,1fr);gap:38px}
- .precision .section-heading h2,.precision .investigation h2{font-size:clamp(2.1rem,9vw,4rem)}
- .precision .investigation-layout{display:block}.precision .inspection-stage{position:static;margin-bottom:24px}.precision .inspection-steps article{min-height:0}
- .case-chapters a{font-size:.72rem;padding-inline:5px;gap:4px}
- .precision .qa-results{padding-bottom:36px}
-}
-@media(max-width:430px){.precision .hero h1{font-size:clamp(2.25rem,10.9vw,3.2rem)}.precision .hero .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}.precision .hero .hero-actions .button{width:100%;justify-content:space-between}.precision .hero .hero-specialty{margin:14px 0 10px}.precision .hero .profile-photo-wrap{aspect-ratio:1}.precision .hero .hero-portrait{padding:0}.precision .hero-portrait-panel{width:min(100%,290px)}.precision #qa-lab .lab-grid{grid-template-columns:minmax(0,1fr)}.precision .device-stage{min-height:235px}.hero-index{font-size:.62rem}}
-@media(prefers-reduced-motion:reduce){.precision .hero-evidence,.evidence-back,.project-window{transform:none!important}.precision .button,.precision .certificate-card{transition:none}}
-</style><style>
-/* Visual QA corrections: keep Precision, improve layout and legibility. */
-.precision .hud-nav{min-height:68px;gap:18px}
-.precision .hud-nav nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
-.precision .brand-copy small{font-size:.69rem;max-width:none}
-.precision .hero{min-height:0;padding-block:clamp(32px,5vw,78px) 20px;row-gap:24px}
-.precision .hero h1{font-size:clamp(2.65rem,5.9vw,6.65rem);line-height:1.03}
-.precision .hero h1 span{overflow-wrap:normal}
-.precision .hero .hero-actions .button:first-child{background:#c2cfff;color:#0a0b0e}
-.precision .hero .hero-actions .button-accent{background:#161a23;color:#f5f6f9;border-color:#76819c}
-.precision .hero .hero-actions .button-accent:hover{background:#fff;color:#0a0b0e}
-.precision .hero-portrait-panel{width:min(100%,440px);padding:clamp(12px,2vw,24px)}
-.precision .hero-index{margin-top:0;padding-top:12px}
-.precision .qa-results{padding-block:8px 36px}
-.precision .content-section,.precision .defect-preview,.precision .investigation,.precision .device-section{padding-block:clamp(40px,5.2vw,82px)}
-.precision .section-heading{margin-bottom:clamp(20px,3vw,42px)}
-.precision .section-heading>p,.precision .defect-preview-copy>p:last-child,.precision .investigation-intro,.precision .work-body>p,.precision .device-section p,.precision .editorial-profile p,.precision .timeline p,.precision .timeline ul,.precision .skill-list,.precision .approach-track p,.precision #qa-lab article p{font-size:clamp(.95rem,1.25vw,1.05rem);line-height:1.65}
-.precision .section-index,.precision .eyebrow,.precision .work-folio>span,.precision .portrait-file-label,.precision .hero-index{font-size:.75rem;line-height:1.5;letter-spacing:.065em}
-.precision .investigation-layout{align-items:start}
-.precision .inspection-stage{width:100%;min-width:0;margin:0;align-self:start}
-.precision .inspection-steps{min-width:0}
-.precision .inspection-steps article{min-height:0;padding:24px 0;scroll-margin-top:24px}
-.precision .inspection-steps h3{margin-block:8px 12px}
-.precision .inspection-steps p:not(.eyebrow){margin-bottom:12px}
-.precision .inspection-links a,.precision .capture-note,.precision .inspection-steps article>a{font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
-.precision .comparison-image{width:min(100%,300px);height:auto}
-.precision .case-chapters a{font-size:.875rem}
-.precision .case-chapters a:focus-visible{outline-offset:-3px}
-.precision .work-card .work-body{height:100%;gap:12px}
-.precision .work-card .project-window{aspect-ratio:16/10;min-width:0}
-.precision .window-bar{font-size:.75rem;flex:none}
-.precision .work-card .card-actions{margin-top:auto}
-.precision .approach-track article{gap:5px 12px;padding:20px 12px}
-.precision .device-section #device-dimensions{grid-column:2;text-align:center;margin-top:-12px;color:#d3d9e7;font:600 .9rem/1.5 var(--mono)}
-.precision .device-model[data-mode="mobile"] .device-grid{grid-template-columns:1fr}
-.precision .device-model[data-mode="tablet"] .device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.precision .editorial-profile{padding-block:24px 36px}
-.precision .toolkit-grid article{padding:20px clamp(12px,1.7vw,24px)}
-.precision .certificate-grid{gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
-.precision .certificate-card{min-width:0;padding:14px}
-.precision .certificate-card>img,.precision .certificate-pdf-preview{height:clamp(130px,13vw,175px)}
-.precision .certificate-card small{font-size:.72rem;line-height:1.5}
-.precision #qa-lab label,.precision #qa-lab summary{font-size:.95rem}
-.precision #qa-lab input,.precision #qa-lab select{min-height:48px;font-size:1rem}
-.precision #qa-lab .button{color:#f5f6f9}
-.precision #qa-lab [role=status]{min-height:1.5em}
-.precision .site-footer{padding-block:clamp(42px,6vw,75px) 24px}
-.precision .footer-contact-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.precision .footer-contact-links a{display:flex;justify-content:space-between;align-items:center;border:1px solid #41495b;padding:14px;margin:0;text-decoration:none;min-height:68px}
-.precision .footer-contact-links a span{min-width:0}
-.precision .footer-contact-links small{display:block;font-size:.72rem;line-height:1.5;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
-.precision .footer-contact-links a:hover{border-color:#aebdff;background:#1a2030}
-@media(min-width:761px){
- .precision .investigation-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
-}
-@media(min-width:761px) and (min-height:601px) and (prefers-reduced-motion:no-preference){
- .precision .inspection-stage{position:sticky;top:92px}
- .precision .inspection-steps article{min-height:clamp(220px,34vh,325px)}
-}
-@media(min-width:761px) and (max-height:600px),(min-width:761px) and (prefers-reduced-motion:reduce){
- .precision .inspection-stage{position:static}
-}
-@media(max-width:1024px){
- .precision .hud-nav{width:100%;padding-inline:5%;box-shadow:none;clip-path:none;min-height:60px}
- .precision .hud-nav .nav-toggle{display:inline-flex;min-height:44px}
- .precision .hud-nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-wrap:wrap;padding:12px 5%;background:#0a0b0e;border-bottom:1px solid #41495b}
- .precision .hud-nav nav.open{display:flex;max-height:calc(100dvh - 60px);overflow:auto}
- .precision .hud-nav nav a{padding-inline:10px}
- .precision .footer-contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
- .precision .hero h1{font-size:clamp(2.65rem,11vw,5.2rem)}
- .precision .hero{padding-block:32px 20px;gap:24px}
- .precision .investigation-layout{display:block}
- .precision .inspection-stage{position:static;margin:0 0 22px}
- .precision .device-section #device-dimensions{grid-column:1;margin:0}
- .precision .case-chapters a{font-size:.8rem}
- .precision .certificate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
-}
-@media(max-width:430px){
- .precision .hero h1{font-size:clamp(2.25rem,10.7vw,3rem)}
- .precision .hero h1 br{display:none}
- .precision .hero-portrait-panel{width:min(100%,300px)}
- .precision .footer-contact-links{grid-template-columns:minmax(0,1fr)}
- .precision .case-chapters a{font-size:.72rem;padding-inline:4px;gap:4px}
-}
-@media(prefers-reduced-motion:reduce){.precision .hero-evidence,.precision .project-window,.precision .evidence-back{transform:none!important}}
-</style><noscript><style>@media (max-width:1024px){body.precision .hud-nav{position:static;flex-wrap:wrap}body.precision .hud-nav #primaryNav{display:flex;position:static;padding:0;width:100%}body.precision .hud-nav .nav-toggle{display:none}}</style></noscript><style>
-/* Mobile header and contact panel: opaque chrome, flexible branding, compact rhythm. */
-.precision .hud-nav{background:#0a0b0e;box-shadow:0 0 0 100vmax #0a0b0e;isolation:isolate}
-.precision .site-footer .footer-primary{padding-top:20px;gap:20px 24px}
-.precision .site-footer .footer-primary::before{background:#41495b}
-.precision .footer-availability{min-width:0}
-.precision .footer-availability p{margin-top:6px;overflow-wrap:anywhere;line-height:1.55}
-.precision .footer-contact-links{padding-block:4px 12px}
-.precision .footer-contact-links a{gap:12px;min-width:0}
-.precision .footer-contact-links a b{flex:none}
-.precision .footer-contact-links a:focus-visible{outline-offset:3px}
-.precision #backToTop{width:44px;height:44px;flex:none}
-@media(max-width:1024px){
- .precision .hud-nav{box-shadow:none;gap:12px;min-height:60px;padding-inline:5%;padding-block:6px}
- .precision .hud-nav>.brand{flex:1 1 auto;min-width:0;gap:10px}
- .precision .hud-nav .brand-mark{flex:0 0 36px;width:36px;line-height:36px}
- .precision .hud-nav .brand-copy{min-width:0;overflow-wrap:anywhere}
- .precision .hud-nav .brand-copy small{font-size:clamp(.52rem,1.7vw,.68rem);line-height:1.35;letter-spacing:.035em}
- .precision .hud-nav .nav-toggle{flex:none;min-height:44px;padding:8px 12px}
- .precision .hud-nav nav{background:#0a0b0e}
- .precision .site-footer .footer-primary{grid-template-columns:minmax(0,1fr);gap:16px;margin-block:22px 14px}
- .precision .footer-availability p{font-size:1rem}
-}
-@media(max-width:430px){
- .precision .site-footer{padding-block:36px 20px}
- .precision .site-footer h2{font-size:clamp(2.65rem,11.5vw,4.2rem);line-height:1.02}
- .precision .footer-contact-links{gap:9px}
- .precision .footer-contact-links a{min-height:62px;padding:10px 13px}
- .precision .footer-contact-links small{font-size:.75rem}
-}
-@media(max-width:320px){
- .precision .hud-nav{gap:8px;padding-inline:4%}
- .precision .hud-nav>.brand{gap:7px}
- .precision .hud-nav .brand-copy{font-size:.83rem}
- .precision .hud-nav .nav-toggle{padding-inline:9px}
-}
-</style><style>
-/* Physical section gaps, independent of section backgrounds and footer paint. */
-body.precision{--section-space:clamp(48px,5.5vw,88px);--section-gap:clamp(28px,3.5vw,60px);--heading-gap:clamp(24px,3vw,40px)}
-body.precision #main{display:flow-root;padding-bottom:var(--section-gap)}
-body.precision #main > section:is(.content-section,.defect-preview,.investigation,.device-section,.editorial-profile){padding-block:var(--section-space)}
-body.precision #main > section + section:not(.qa-results){margin-block-start:var(--section-gap)}
-body.precision #main > section .section-heading{margin-block:12px var(--heading-gap)}
-body.precision #main > section .section-index{margin-block-end:12px}
-body.precision #main > section:is(.defect-preview,.device-section,.editorial-profile){row-gap:var(--section-gap)}
-body.precision .hero{padding-block:clamp(36px,5vw,80px) 24px}
-body.precision .qa-results{padding-block:12px 24px}
-body.precision .qa-results h2{margin-bottom:16px}
-body.precision .investigation-layout{margin-top:var(--section-gap)}
-body.precision .work-grid,body.precision .experience-layout{row-gap:var(--section-gap)}
-body.precision .certificates{margin-top:var(--section-gap)}
-body.precision #main > #qa-lab{padding-block-end:var(--section-space)}
-body.precision .footer-separation-gap{display:block;width:100%;height:var(--section-gap);min-height:28px;background:#0a0b0e;flex:none}
-body.precision #footer-contact{margin-block-start:0;padding-block:var(--section-space) clamp(24px,3vw,40px)}
-body.precision #footer-contact::before{inset:0;clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax #11141b}
-body.precision #footer-contact h2{margin-block:0 var(--heading-gap);line-height:1.08}
-body.precision #footer-contact .footer-primary{margin-block:0 var(--section-gap);padding-block-start:var(--heading-gap);row-gap:var(--heading-gap)}
-body.precision #footer-contact .footer-contact-links{padding-block:0;row-gap:12px}
-body.precision #footer-contact .footer-bottom{padding-top:20px}
-@media(max-width:760px){
- body.precision{--section-space:clamp(44px,7vw,60px);--section-gap:32px;--heading-gap:26px}
- body.precision #main > section .section-heading>p{margin-top:14px}
- body.precision .hero{padding-block:36px 24px}
- body.precision #footer-contact .footer-primary{row-gap:24px}
- body.precision #footer-contact .footer-availability p{margin-top:10px}
-}
-@media(min-width:1920px){body.precision{--section-space:96px;--section-gap:64px;--heading-gap:40px}}
-</style></head>
-  <body class="precision">
+  </head>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="hud-nav" id="siteHeader">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA / WEB &amp; WORDPRESS</small></span></a>
@@ -363,24 +74,27 @@ body.precision #footer-contact .footer-bottom{padding-top:20px}
       <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
     </header>
     <main id="main" tabindex="-1">
-<section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="kicker"><span class="availability-dot" aria-hidden="true"></span> AVAILABLE FOR MANUAL QA ROLES</p>
-          <h1 id="hero-title"><span>Find the edge.</span><span>Protect the<br> experience.</span></h1>
-          <p class="hero-specialty">Manual QA Tester <span>—</span> Web &amp; WordPress QA</p>
-          <p class="hero-lede">I test WordPress and e-commerce websites across devices and browsers, document reproducible defects and verify fixes through retesting and regression checks.</p>
-          <div class="hero-actions"><a class="button magnetic" href="#investigation">See a defect walkthrough <b>→</b></a><a class="button button-accent magnetic resume-download-button" id="resumeDownloadButton" href="/Kalp%20Shah%20Manual%20Tester%20Resume.pdf" download="Kalp-Shah-Manual-QA-Tester-Resume.pdf" aria-label="Download Resume. Kalp Shah’s Manual QA Tester résumé (PDF).">Download Resume <b>↓</b></a><a class="button hero-linkedin" href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer" aria-label="View Kalp Shah’s LinkedIn profile">LinkedIn profile <b>→</b></a></div>
+          <h1 id="hero-title"><span>Manual QA</span> <span>for the web.</span></h1>
+          <p class="hero-specialty">WordPress and e-commerce testing</p>
+          <p class="hero-lede">I test the paths people rely on, from sign-in to checkout. I document what went wrong, how to reproduce it, and what to check after a fix.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#investigation">See a defect walkthrough</a>
+            <a class="button resume-download-button" id="resumeDownloadButton" href="/Kalp%20Shah%20Manual%20Tester%20Resume.pdf" download="Kalp-Shah-Manual-QA-Tester-Resume.pdf" aria-label="Download Resume. Kalp Shah’s Manual QA Tester résumé (PDF).">Download Resume</a>
+            <a class="button hero-linkedin" href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer" aria-label="View Kalp Shah’s LinkedIn profile">LinkedIn profile</a>
+          </div>
           <p class="hero-availability">Open to QA roles in Ahmedabad or remote</p>
         </div>
-        <div class="hero-portrait-panel"><div class="portrait-grid" aria-hidden="true"></div>
-          <div class="portrait-file-label"><span>01 / QUALITY ASSURANCE</span><span>INDIA</span></div><figure class="hero-portrait">
+        <div class="hero-portrait-panel">
+          <figure class="hero-portrait">
             <picture class="profile-photo-wrap"><img class="profile-photo" src="/Kalp%20Shah%20Profile%20Photo.png" alt="Portrait of Kalp Shah, Manual QA Tester" width="768" height="768" fetchpriority="high" loading="eager" decoding="async" /></picture>
           </figure>
-          <div class="hero-portrait-caption" aria-hidden="true"><span>Kalp Shah</span><span>Manual QA Tester</span></div>
+          <p class="hero-portrait-caption" aria-hidden="true"><strong>Kalp Shah</strong><span>Manual QA Tester</span></p>
         </div>
-      <div class="hero-index"><span>MANUAL QA / WEB / WORDPRESS</span><a href="#investigation">Scroll to examine case 001 <span aria-hidden="true">↓</span></a></div></section>
+      </section>
 <section class="qa-results section-wrap" aria-labelledby="results-title">
-        <h2 id="results-title"><a href="/projects/saucedemo.html">SauceDemo test coverage <span aria-hidden="true">→</span></a></h2>
+        <h2 id="results-title"><a href="/projects/saucedemo.html">SauceDemo test coverage</a></h2>
         <dl>
           <div><dt>Test scenarios</dt><dd>47</dd></div>
           <div><dt>Test cases</dt><dd>62+</dd></div>
@@ -390,11 +104,11 @@ body.precision #footer-contact .footer-bottom{padding-top:20px}
       </section>
 <section class="defect-preview section-wrap" aria-labelledby="defect-preview-title">
         <div class="defect-preview-copy">
-          <p class="section-index">01 / THE INVESTIGATION</p>
+          <p class="section-index">SauceDemo practice project</p>
           <h2 id="defect-preview-title">One defect.<br>Two accounts.</h2>
-          <p>The standard account shows the correct product photos. In the problem account, the backpack and bike light both show the same dog photo. Compare the two captures below.</p>
+          <p>The standard account shows two different product photos. The problem account shows the same dog photo for both products. Switch between the captures to see the mismatch.</p>
         </div>
-        <div class="evidence-deck"><div class="evidence-back" aria-hidden="true"><span>TEST SCENARIO / TS17</span><span>EXPECTED ≠ ACTUAL</span></div><figure class="hero-evidence" aria-labelledby="evidence-profile-caption">
+        <div class="evidence-deck"><div class="evidence-back" aria-hidden="true"></div><figure class="hero-evidence" aria-labelledby="evidence-profile-caption">
           <div class="evidence-heading"><span>BUG-001 / SauceDemo</span><span class="defect-status">Open</span></div>
           <div class="defect-summary">
             <strong id="evidence-profile-caption">Wrong images in the product catalog</strong>
@@ -409,13 +123,12 @@ body.precision #footer-contact .footer-bottom{padding-top:20px}
             <img data-evidence-image="observed" src="/assets/problem_user.webp" srcset="/assets/problem_user-360.webp 360w, /assets/problem_user-640.webp 640w, /assets/problem_user.webp 960w" sizes="(max-width: 760px) calc(90vw - 42px), (max-width: 1450px) 42vw, 610px" width="960" height="610" alt="Observed: the backpack and bike light show the same dog photo" loading="lazy" decoding="async" />
             <img data-evidence-image="expected" src="/assets/standard_user.webp" srcset="/assets/standard_user-360.webp 360w, /assets/standard_user-640.webp 640w, /assets/standard_user.webp 960w" sizes="(max-width: 760px) calc(90vw - 42px), (max-width: 1450px) 42vw, 610px" width="960" height="610" alt="Expected: the backpack and bike light each display their own product photo" loading="lazy" decoding="async" hidden />
           </a>
-          <figcaption><small>Scenario TS17 · Medium · P2</small><a href="#investigation">Full defect report <span aria-hidden="true">→</span></a></figcaption>
+          <figcaption><small>Scenario TS17 · Medium · P2</small><a href="#investigation">Full defect report</a></figcaption>
         </figure></div>
       </section>
 <section class="investigation" id="investigation" aria-labelledby="investigation-title">
  <div class="section-wrap">
-  <p class="section-index">02 / REPRODUCE · COMPARE · REPORT</p>
-  <h2 id="investigation-title">Follow the <em>evidence.</em></h2>
+  <h2 id="investigation-title">How I isolated the defect</h2>
   <p class="investigation-intro">I kept the test steps the same and changed the account. That isolated the mismatch and gave the defect report a clear comparison.</p>
   <nav class="case-chapters" aria-label="Defect investigation stages"><a href="#inspection-baseline"><span>01</span> Baseline</a><a href="#inspection-comparison"><span>02</span> Compare</a><a href="#inspection-finding"><span>03</span> Report</a></nav><div class="investigation-layout">
    <figure class="inspection-stage">
@@ -432,18 +145,18 @@ body.precision #footer-contact .footer-bottom{padding-top:20px}
      <div class="inspection-links"><a href="/assets/problem_user.webp">Open problem-account capture</a><a href="https://github.com/kalpshahtester/Manual-Testing-Project-saucedemo-website/blob/94d394d2a6b68d2502845afca07e640d7926a451/03_Test_Scenarios/TEST%20SCENARIOS%20%E2%80%93%20SAUCEDEMO%20WEBSITE.xlsx">View scenario results</a></div></article>
     <article id="inspection-finding"><p class="eyebrow">BUG-001 / Finding</p><h3>Document the mismatch.</h3>
      <p>The defect register links broken or mismatched product images to scenarios TS16 and TS17. The recorded severity is medium, priority P2, and status open.</p>
-     <a href="https://github.com/kalpshahtester/Manual-Testing-Project-saucedemo-website/blob/94d394d2a6b68d2502845afca07e640d7926a451/06_Bug_Report/Bug%20Report%20-%20SAUCEDEMO%20WEBSITE.xlsx">Inspect original defect register ↗</a></article>
+     <a href="https://github.com/kalpshahtester/Manual-Testing-Project-saucedemo-website/blob/94d394d2a6b68d2502845afca07e640d7926a451/06_Bug_Report/Bug%20Report%20-%20SAUCEDEMO%20WEBSITE.xlsx">Inspect original defect register</a></article>
    </div>
   </div>
   <p class="capture-note">The screenshots were captured for this walkthrough. The linked workbooks contain the original test case, execution results and defect record.</p>
  </div>
 </section>
-<section class="content-section work-section" id="work" aria-labelledby="work-title"><div class="section-wrap"><p class="section-index">03 / SELECTED CASE FILES</p><div class="section-heading"><h2 id="work-title">QA <em>case studies</em></h2><p>Review the coverage, decisions and original test evidence behind each project.</p></div><div class="work-grid"><article class="work-card featured reveal-card"><div class="work-body"><div class="work-folio" aria-hidden="true"><div class="project-window"><span class="window-bar"><i></i><i></i><i></i> / INVENTORY</span><img src="/assets/standard_user-640.webp" alt="" width="640" height="407" loading="lazy" decoding="async"></div><span>01 / COMMERCE · FUNCTIONAL</span></div><p class="eyebrow">E-COMMERCE WEBSITE TESTING</p><h3>SauceDemo</h3><p>Tested the shopping flow across six demo accounts, from login and sorting to cart and checkout. The case study links test cases, execution results and the defect register.</p><div class="card-actions"><a class="button button-accent" href="/projects/saucedemo.html">Read case study →</a><a href="https://github.com/kalpshahtester/Manual-Testing-Project-saucedemo-website" target="_blank" rel="noopener">GitHub →</a></div></div></article><article class="work-card reveal-card"><div class="work-body"><div class="work-folio" aria-hidden="true"><div class="project-window travel-window"><span class="window-bar"><i></i><i></i><i></i> / SEARCH FLOW</span><div class="travel-diagram"><span>ORIGIN</span><span class="route-line">→</span><span>DESTINATION</span><div class="travel-steps"><span>Search</span><span>Validate</span><span>Results</span></div></div></div><span>02 / TRAVEL · USER FLOWS (ILLUSTRATION)</span></div><p class="eyebrow">TRAVEL WEBSITE TESTING</p><h3>MakeMyTrip</h3><p>Independent testing assessment covering registration, login, flight and hotel booking functionality, input validation, UI, negative scenarios and basic security checks.</p><div class="tag-row"><span>User journeys</span><span>UI testing</span><span>Negative paths</span></div><div class="card-actions"><a class="button" href="/projects/makemytrip.html">Read case study →</a><a href="https://github.com/kalpshahtester/MakeMyTrip-Testing-Assessment" target="_blank" rel="noopener">GitHub →</a></div></div></article></div></div></section>
-<section class="content-section approach-section" id="approach" aria-labelledby="approach-title"><div class="section-wrap"><p class="section-index">04 / THE QA METHOD</p><div class="section-heading"><h2 id="approach-title">My <em>test workflow</em></h2><p>I start with the journeys users rely on, define what should happen, and follow each defect through retesting.</p></div><div class="approach-track" aria-label="Six stages of my testing workflow"><article><b>01</b><h3>Understand</h3><p>Review the website, requirements, user goals and important customer journeys before testing begins.</p></article><article><b>02</b><h3>Plan coverage</h3><p>Prepare positive, negative, boundary and edge-case scenarios with clear, measurable expected results.</p></article><article><b>03</b><h3>Execute tests</h3><p>Manually check functionality, interface behaviour, forms, navigation, content and responsive layouts.</p></article><article><b>04</b><h3>Capture evidence</h3><p>Record clear reproduction steps and screenshots or recordings, then document expected and actual results.</p></article><article><b>05</b><h3>Track &amp; communicate</h3><p>Classify defects by severity and priority, maintain status updates and coordinate findings with developers.</p></article><article><b>06</b><h3>Retest &amp; regress</h3><p>Verify fixes against the original issue and run focused regression checks before closing findings.</p></article></div></div></section>
-<section class="device-section section-wrap" id="responsive" aria-labelledby="responsive-title"><div><p class="section-index">05 / VIEWPORT LAB</p><h2 id="responsive-title">One experience.<br>Many screens.</h2><p>I check navigation, forms and page layouts at different widths. Select a device to see an example viewport for responsive testing.</p><div class="device-controls"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="tablet" aria-pressed="false">Tablet</button><button type="button" data-device="mobile" aria-pressed="false">Mobile</button></div></div><div class="device-stage" aria-hidden="true"><div class="device-model" data-mode="desktop"><div class="device-screen"><span>QA / VIEWPORT</span><div class="device-grid"><span></span><span></span><span></span><span></span></div><strong>Responsive layout</strong></div></div></div><p id="device-dimensions" aria-live="polite">Desktop · 1366 × 768</p></section>
-<section class="content-section section-wrap experience-section" id="experience" aria-labelledby="experience-title"><p class="section-index">CAREER / EXPERIENCE &amp; EDUCATION</p><div class="section-heading"><h2 id="experience-title">Professional <em>experience</em></h2><p>WordPress and e-commerce QA, backed by 4+ years of IT support experience assisting more than 100 employees.</p></div><div id="about" class="experience-layout"><div class="experience-column"><div class="subsection-heading"><span>01 / PROFESSIONAL EXPERIENCE</span><h3>Work history</h3></div><div class="timeline"><article><time>MAY 2026 — NOV 2026</time><div><span class="timeline-kicker">MOST RECENT ROLE</span><h3>QA Tester — WordPress &amp; Web QA</h3><strong>NXS Infotech Private Limited</strong><p>Tested WordPress and e-commerce websites from first navigation through checkout.</p><ul class="experience-points"><li>Checked registration, sign-in, forms, product pages, cart, checkout and promotional coupon functionality across screen sizes.</li><li>Reviewed page titles, meta descriptions, headings, image alt text and links as part of content QA.</li><li>Logged defects in ClickUp and Google Sheets with reproduction steps, expected and actual results, severity and screenshots.</li><li>Coordinated with developers in Slack, retested fixes and checked related flows for regressions.</li></ul></div></article><article><time>JUN 2020 — JAN 2025</time><div><span class="timeline-kicker">PREVIOUS EXPERIENCE</span><h3>Computer Engineer (IT Support)</h3><strong>J. B. And Brothers Pvt. Ltd.</strong><p>Provided day-to-day technical support for more than 100 employees.</p><ul class="experience-points"><li>Troubleshot software, hardware and network issues and validated workstations and applications after changes.</li><li>Documented issues and resolution steps so users and colleagues could follow them.</li></ul></div></article></div></div><aside class="education-panel"><span>02 / EDUCATION</span><div class="education-mark" aria-hidden="true">IT</div><h3>Diploma in Information Technology</h3><p>Dr. S. &amp; S.S. Gandhi College of Engineering &amp; Technology, Surat</p><small>Diploma · Information Technology</small></aside></div></section>
-<section class="editorial-profile section-wrap" aria-labelledby="profile-title"><p class="section-index">06 / PROFESSIONAL PROFILE</p><div><h2 id="profile-title">From troubleshooting<br>to web QA.</h2><p>IT support taught me to ask what a user tried, isolate the conditions behind an issue and document what happened. I use that same approach when I test a website or verify a fix.</p><a href="#experience">Explore experience →</a></div></section>
-<section class="content-section work-section toolkit-section" id="toolkit" aria-labelledby="toolkit-title"><div class="section-wrap"><p class="section-index">07 / SKILLS &amp; TRAINING</p><div class="section-heading"><h2 id="toolkit-title">The testing <em>toolkit.</em></h2><p>The tools and methods I use to test websites and document results.</p></div><div class="toolkit-grid"><article><span>01 / TESTING METHODS</span><h3>Manual QA</h3><ul class="skill-list"><li>Functional &amp; UI testing</li><li>Smoke &amp; sanity testing</li><li>Regression &amp; retesting</li><li>Exploratory testing</li><li>Positive &amp; negative testing</li><li>Cross-browser checks</li><li>Boundary value analysis &amp; equivalence partitioning</li></ul></article><article><span>02 / TEST DESIGN</span><h3>Test design &amp; reporting</h3><ul class="skill-list"><li>Requirements and user-flow review</li><li>Test scenarios and test cases</li><li>Test plans and RTM</li><li>Expected vs. actual results</li><li>Severity and priority classification</li><li>Defect reports with clear evidence</li><li>Execution tracking and retesting</li></ul></article><article><span>03 / WEB QUALITY</span><h3>Web &amp; WordPress QA</h3><ul class="skill-list"><li>WordPress and CMS checks</li><li>UI and functional behaviour</li><li>Responsive layout checks</li><li>Forms and input validation</li><li>Navigation, content and link checks</li><li>Page titles, meta descriptions and headings</li><li>Image alt attributes and SEO basics</li></ul></article><article><span>04 / TOOLS &amp; WORKFLOWS</span><h3>Tools &amp; collaboration</h3><ul class="skill-list"><li>WordPress &amp; browser DevTools</li><li>ClickUp for defect tracking</li><li>Slack for developer coordination</li><li>ShareX for screenshots and recordings</li><li>Microsoft Excel &amp; Google Sheets</li><li>Gmail &amp; Google Drive</li><li>Chrome, Firefox &amp; Edge</li><li>Lighthouse for basic website performance and quality checks</li><li>GitHub for project documentation</li></ul></article></div><div class="certificates"><h3>Training &amp; certificates</h3><div>
+<section class="content-section work-section" id="work" aria-labelledby="work-title"><div class="section-wrap"><div class="section-heading"><h2 id="work-title">QA case studies</h2><p>Review the coverage, decisions and original test evidence behind each project.</p></div><div class="work-grid"><article class="work-card featured reveal-card"><div class="work-body"><div class="work-folio" aria-hidden="true"><div class="project-window"><span class="window-bar"><i></i><i></i><i></i> / INVENTORY</span><img src="/assets/standard_user-640.webp" alt="" width="640" height="407" loading="lazy" decoding="async"></div><span>01 / COMMERCE · FUNCTIONAL</span></div><p class="eyebrow">E-COMMERCE WEBSITE TESTING</p><h3>SauceDemo</h3><p>Tested the shopping flow across six demo accounts, from login and sorting to cart and checkout. The case study links test cases, execution results and the defect register.</p><div class="card-actions"><a class="button button-accent" href="/projects/saucedemo.html">Read case study</a><a href="https://github.com/kalpshahtester/Manual-Testing-Project-saucedemo-website" target="_blank" rel="noopener">GitHub</a></div></div></article><article class="work-card reveal-card"><div class="work-body"><div class="work-folio" aria-hidden="true"><div class="project-window travel-window"><span class="window-bar"><i></i><i></i><i></i> / SEARCH FLOW</span><div class="travel-diagram"><span>ORIGIN</span><span class="route-line">→</span><span>DESTINATION</span><div class="travel-steps"><span>Search</span><span>Validate</span><span>Results</span></div></div></div><span>02 / TRAVEL · USER FLOWS (ILLUSTRATION)</span></div><p class="eyebrow">TRAVEL WEBSITE TESTING</p><h3>MakeMyTrip</h3><p>Independent testing assessment covering registration, login, flight and hotel booking functionality, input validation, UI, negative scenarios and basic security checks.</p><div class="tag-row"><span>User journeys</span><span>UI testing</span><span>Negative paths</span></div><div class="card-actions"><a class="button" href="/projects/makemytrip.html">Read case study</a><a href="https://github.com/kalpshahtester/MakeMyTrip-Testing-Assessment" target="_blank" rel="noopener">GitHub</a></div></div></article></div></div></section>
+<section class="content-section approach-section" id="approach" aria-labelledby="approach-title"><div class="section-wrap"><div class="section-heading"><h2 id="approach-title">My test workflow</h2><p>I start with the journeys users rely on, define what should happen, and follow each defect through retesting.</p></div><div class="approach-track" aria-label="Six stages of my testing workflow"><article><b>01</b><h3>Understand</h3><p>Review the website, requirements, user goals and important customer journeys before testing begins.</p></article><article><b>02</b><h3>Plan coverage</h3><p>Prepare positive, negative, boundary and edge-case scenarios with clear, measurable expected results.</p></article><article><b>03</b><h3>Execute tests</h3><p>Manually check functionality, interface behaviour, forms, navigation, content and responsive layouts.</p></article><article><b>04</b><h3>Capture evidence</h3><p>Record clear reproduction steps and screenshots or recordings, then document expected and actual results.</p></article><article><b>05</b><h3>Track &amp; communicate</h3><p>Classify defects by severity and priority, maintain status updates and coordinate findings with developers.</p></article><article><b>06</b><h3>Retest &amp; regress</h3><p>Verify fixes against the original issue and run focused regression checks before closing findings.</p></article></div></div></section>
+<section class="device-section section-wrap" id="responsive" aria-labelledby="responsive-title"><div><h2 id="responsive-title">Responsive testing</h2><p>I check navigation, forms and page layouts at different widths. Select a device to see an example viewport for responsive testing.</p><div class="device-controls"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="tablet" aria-pressed="false">Tablet</button><button type="button" data-device="mobile" aria-pressed="false">Mobile</button></div></div><div class="device-stage" aria-hidden="true"><div class="device-model" data-mode="desktop"><div class="device-screen"><span>QA / VIEWPORT</span><div class="device-grid"><span></span><span></span><span></span><span></span></div><strong>Responsive layout</strong></div></div></div><p id="device-dimensions" aria-live="polite">Desktop · 1366 × 768</p></section>
+<section class="content-section section-wrap experience-section" id="experience" aria-labelledby="experience-title"><div class="section-heading"><h2 id="experience-title">Professional experience</h2><p>WordPress and e-commerce QA, backed by 4+ years of IT support experience assisting more than 100 employees.</p></div><div id="about" class="experience-layout"><div class="experience-column"><div class="subsection-heading"><h3>Work history</h3></div><div class="timeline"><article><time>MAY 2026 — NOV 2026</time><div><span class="timeline-kicker">MOST RECENT ROLE</span><h3>QA Tester — WordPress &amp; Web QA</h3><strong>NXS Infotech Private Limited</strong><p>Tested WordPress and e-commerce websites from first navigation through checkout.</p><ul class="experience-points"><li>Checked registration, sign-in, forms, product pages, cart, checkout and promotional coupon functionality across screen sizes.</li><li>Reviewed page titles, meta descriptions, headings, image alt text and links as part of content QA.</li><li>Logged defects in ClickUp and Google Sheets with reproduction steps, expected and actual results, severity and screenshots.</li><li>Coordinated with developers in Slack, retested fixes and checked related flows for regressions.</li></ul></div></article><article><time>JUN 2020 — JAN 2025</time><div><span class="timeline-kicker">PREVIOUS EXPERIENCE</span><h3>Computer Engineer (IT Support)</h3><strong>J. B. And Brothers Pvt. Ltd.</strong><p>Provided day-to-day technical support for more than 100 employees.</p><ul class="experience-points"><li>Troubleshot software, hardware and network issues and validated workstations and applications after changes.</li><li>Documented issues and resolution steps so users and colleagues could follow them.</li></ul></div></article></div></div><aside class="education-panel"><span>02 / EDUCATION</span><div class="education-mark" aria-hidden="true">IT</div><h3>Diploma in Information Technology</h3><p>Dr. S. &amp; S.S. Gandhi College of Engineering &amp; Technology, Surat</p><small>Diploma · Information Technology</small></aside></div></section>
+<section class="editorial-profile section-wrap" aria-labelledby="profile-title"><div><h2 id="profile-title">From troubleshooting to web QA</h2><p>IT support taught me to ask what a user tried, isolate the conditions behind an issue and document what happened. I use that same approach when I test a website or verify a fix.</p><a href="#experience">Explore experience</a></div></section>
+<section class="content-section work-section toolkit-section" id="toolkit" aria-labelledby="toolkit-title"><div class="section-wrap"><div class="section-heading"><h2 id="toolkit-title">Testing toolkit</h2><p>The tools and methods I use to test websites and document results.</p></div><div class="toolkit-grid"><article><h3>Manual QA</h3><ul class="skill-list"><li>Functional &amp; UI testing</li><li>Smoke &amp; sanity testing</li><li>Regression &amp; retesting</li><li>Exploratory testing</li><li>Positive &amp; negative testing</li><li>Cross-browser checks</li><li>Boundary value analysis &amp; equivalence partitioning</li></ul></article><article><h3>Test design &amp; reporting</h3><ul class="skill-list"><li>Requirements and user-flow review</li><li>Test scenarios and test cases</li><li>Test plans and RTM</li><li>Expected vs. actual results</li><li>Severity and priority classification</li><li>Defect reports with clear evidence</li><li>Execution tracking and retesting</li></ul></article><article><h3>Web &amp; WordPress QA</h3><ul class="skill-list"><li>WordPress and CMS checks</li><li>UI and functional behaviour</li><li>Responsive layout checks</li><li>Forms and input validation</li><li>Navigation, content and link checks</li><li>Page titles, meta descriptions and headings</li><li>Image alt attributes and SEO basics</li></ul></article><article><h3>Tools &amp; collaboration</h3><ul class="skill-list"><li>WordPress &amp; browser DevTools</li><li>ClickUp for defect tracking</li><li>Slack for developer coordination</li><li>ShareX for screenshots and recordings</li><li>Microsoft Excel &amp; Google Sheets</li><li>Gmail &amp; Google Drive</li><li>Chrome, Firefox &amp; Edge</li><li>Lighthouse for basic website performance and quality checks</li><li>GitHub for project documentation</li></ul></article></div><div class="certificates"><h3>Training &amp; certificates</h3><div>
         <div class="certificate-grid">
           <a class="certificate-card certificate-card-primary" href="/TOPS_Certificate_Kalp_Shah.pdf" target="_blank" rel="noopener noreferrer" aria-label="View TOPS Technologies Manual and Automation Tester certificate PDF, issued 25 March 2026">
             <span class="certificate-pdf-preview" aria-hidden="true"><span class="certificate-preview-label">CERTIFICATE OF TRAINING</span><strong>TOPS<br />TECHNOLOGIES</strong><span class="certificate-preview-caption">Manual &amp; Automation Tester</span><span class="certificate-preview-date">25 MAR 2026</span></span>
@@ -468,18 +181,18 @@ body.precision #footer-contact .footer-bottom{padding-top:20px}
         </div>
         <p>Select a certificate to view the original.</p>
       </div></div></div></section>
-<section class="content-section section-wrap" id="qa-lab" aria-labelledby="lab-title"><p class="section-index">08 / INTERACTIVE QA LAB</p><div class="section-heading"><h2 id="lab-title">Think like a <em>tester.</em></h2><p>Explore sample test design and defect reporting. These exercises are simulations, not production test results.</p></div><div class="toolkit-grid lab-grid"><article><h3>Boundary value analysis</h3><p>Requirement: quantity must be an integer from 1 to 10.</p><form id="qa-boundary"><label for="qa-value">Test quantity</label><input id="qa-value" type="text" inputmode="text" aria-describedby="qa-quantity-help" autocomplete="off"><small id="qa-quantity-help">Try 0, 1, 10, 11, a decimal, text or an empty value.</small><button class="button" type="submit">Evaluate</button><p id="qa-result" role="status"></p></form></article><article><h3>Find the defect</h3><p>Expected: an invalid password must prevent sign-in. Observed: sign-in succeeds.</p><details><summary>Reveal analysis</summary><p>Functional defect: authentication accepts invalid credentials. Potentially critical; confirm reproducibility and security impact before assigning final severity.</p></details></article><article><h3>Bug lifecycle</h3><p>Explore a typical defect workflow.</p><label for="qa-stage">Defect status</label><select id="qa-stage"><option>New</option><option>In progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select><p id="qa-stage-result" role="status">Record reproduction steps and evidence.</p></article><article><h3>Test evidence</h3><p>Explore original test cases, execution records and defect documentation.</p><a class="button" href="/projects/saucedemo.html">View project evidence →</a><p><a href="https://github.com/kalpshahtester/kalpshahtester.github.io/actions">View actual portfolio CI results →</a></p></article></div></section>
+<section class="content-section section-wrap" id="qa-lab" aria-labelledby="lab-title"><div class="section-heading"><h2 id="lab-title">Practice QA lab</h2><p>Try practice exercises for test design and defect reporting.</p></div><div class="toolkit-grid lab-grid"><article><h3>Boundary value analysis</h3><p>Requirement: quantity must be an integer from 1 to 10.</p><form id="qa-boundary"><label for="qa-value">Test quantity</label><input id="qa-value" type="text" inputmode="text" aria-describedby="qa-quantity-help" autocomplete="off"><small id="qa-quantity-help">Try 0, 1, 10, 11, a decimal, text or an empty value.</small><button class="button" type="submit">Evaluate</button><p id="qa-result" role="status"></p></form></article><article><h3>Find the defect</h3><p>Expected: an invalid password must prevent sign-in. Observed: sign-in succeeds.</p><details><summary>Reveal analysis</summary><p>Functional defect: authentication accepts invalid credentials. Potentially critical; confirm reproducibility and security impact before assigning final severity.</p></details></article><article><h3>Bug lifecycle</h3><p>Explore a typical defect workflow.</p><label for="qa-stage">Defect status</label><select id="qa-stage"><option>New</option><option>In progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select><p id="qa-stage-result" role="status">Record reproduction steps and evidence.</p></article><article><h3>Test evidence</h3><p>Explore original test cases, execution records and defect documentation.</p><a class="button" href="/projects/saucedemo.html">View project evidence</a><p><a href="https://github.com/kalpshahtester/kalpshahtester.github.io/actions">View actual portfolio CI results</a></p></article></div></section>
 </main>
     <div class="footer-separation-gap" aria-hidden="true"></div>
     <footer class="site-footer section-wrap" id="footer-contact" aria-label="Contact and portfolio footer">
-  <h2>Let’s talk<br><em>about QA.</em></h2><div class="footer-primary">
+  <h2>Let’s talk about QA.</h2><div class="footer-primary">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA TESTER</small></span></a>
-    <div class="footer-availability"><span class="footer-label">OPEN TO OPPORTUNITIES</span><p>Manual QA Tester · Web &amp; WordPress QA<br />Ahmedabad on-site or remote / WFH, Gujarat, India</p></div>
+    <div class="footer-availability"><span class="footer-label">Open to QA roles</span><p>Manual QA Tester · Web &amp; WordPress QA<br />Ahmedabad on-site or remote / WFH, Gujarat, India</p></div>
     <nav class="footer-contact-links" aria-label="Contact and professional links">
-      <a href="mailto:manualtesterkalpshah@gmail.com"><span><strong>Email</strong><small>manualtesterkalpshah@gmail.com</small></span><b aria-hidden="true">→</b></a>
-      <a href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer"><span><strong>LinkedIn</strong><small>Professional profile</small></span><b aria-hidden="true">→</b></a>
-      <a href="https://github.com/kalpshahtester" target="_blank" rel="noopener noreferrer"><span><strong>GitHub</strong><small>QA projects &amp; work</small></span><b aria-hidden="true">→</b></a>
-      <a href="https://wa.me/918160426134?text=Hello%20Kalp%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><span><strong>WhatsApp</strong><small>+91 81604 26134</small></span><b aria-hidden="true">→</b></a>
+      <a href="mailto:manualtesterkalpshah@gmail.com"><span><strong>Email</strong><small>manualtesterkalpshah@gmail.com</small></span></a>
+      <a href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer"><span><strong>LinkedIn</strong><small>Professional profile</small></span></a>
+      <a href="https://github.com/kalpshahtester" target="_blank" rel="noopener noreferrer"><span><strong>GitHub</strong><small>QA projects &amp; work</small></span></a>
+      <a href="https://wa.me/918160426134?text=Hello%20Kalp%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><span><strong>WhatsApp</strong><small>+91 81604 26134</small></span></a>
     </nav>
   </div>
   <div class="footer-bottom"><span>KALP SHAH © <span id="year"></span></span><button id="backToTop" type="button" aria-label="Back to top">↑</button></div>
@@ -511,6 +224,3 @@ const stage=document.querySelector('#qa-stage');const descriptions=['Record repr
 })();
 </script></body>
 </html>
-
-
-

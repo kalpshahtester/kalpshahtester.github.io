@@ -12,7 +12,7 @@ const sourceSet = [
   "/assets/images/kalp-shah-profile-768.webp 768w",
   "/assets/images/kalp-shah-profile-960.webp 960w"
 ].join(", ");
-const sizes = "(max-width: 430px) calc(27vw - 12px), (max-width: 540px) calc(90vw - 20px), (max-width: 760px) 450px, (max-width: 1080px) 37vw, 430px";
+const sizes = "(max-width: 760px) clamp(100px, 29vw, 158px), (max-width: 1170px) 30vw, 352px";
 const sourceTag = '<source type="image/webp" srcset="' + sourceSet + '" sizes="' + sizes + '" />';
 
 const pictureStart = '<picture class="profile-photo-wrap">';
