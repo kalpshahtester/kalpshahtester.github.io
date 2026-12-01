@@ -22,14 +22,14 @@ A professional portfolio showcasing manual software testing, WordPress and web q
 
 ## About
 
-Kalp Shah is a Manual QA Tester based in Gujarat, India, focused on testing WordPress and web applications from the user's perspective. He is currently exploring Manual QA Tester / Web QA opportunities in **Ahmedabad on-site or remote / work-from-home roles only**.
+Kalp Shah is a Manual QA Tester based in Gujarat, India, focused on functional, regression, responsive and cross-browser testing of WordPress and e-commerce websites. He is currently exploring Manual QA Tester / Web QA opportunities in **Ahmedabad on-site or remote / work-from-home roles only**.
 
-Most recently, he worked at **NXS Infotech Private Limited (May–November 2026)**, testing website functionality, UI consistency, forms, navigation, responsive behaviour, page content and on-page SEO fundamentals. He captured testing evidence with screenshots or recordings, documented expected-versus-actual results, tracked defects and retested fixes.
+Most recently, he worked at **NXS Infotech Private Limited (May–November 2026)**, testing website functionality, UI consistency, forms, navigation, user authentication, product pages, cart, checkout, promotional coupons, responsive behaviour, page content and on-page SEO fundamentals. He captured testing evidence with screenshots or recordings, documented expected-versus-actual results, tracked defects and retested fixes.
 
 **QA focus**
 - Functional, smoke, sanity, regression and exploratory testing
 - Positive, negative, boundary and edge-case scenarios
-- Test scenarios, test cases, test plans and Requirement Traceability Matrix (RTM)
+- Test scenarios, test cases, test plans and Requirements Traceability Matrix (RTM)
 - Reproducible bug reports with clear evidence
 - Responsive UI, forms, navigation, content and link validation
 - WordPress and CMS website quality checks
@@ -38,9 +38,9 @@ Most recently, he worked at **NXS Infotech Private Limited (May–November 2026)
 
 The portfolio contains two documented practice / assessment projects. They are not presented as production client engagements.
 
-### 1. SauceDemo — End-to-End Manual QA
+### 1. SauceDemo — E-commerce Website Testing
 
-A structured manual testing project covering login, product browsing, sorting, cart operations and checkout on a public e-commerce practice application.
+A structured manual testing project covering login, product browsing, sorting, cart operations and checkout on a public e-commerce practice website.
 
 | Project evidence | Recorded total |
 |---|---:|
@@ -52,9 +52,9 @@ A structured manual testing project covering login, product browsing, sorting, c
 - [Read the SauceDemo case study](https://kalpshahtester.github.io/projects/saucedemo.html)
 - [View the project repository](https://github.com/kalpshahtester/Manual-Testing-Project-saucedemo-website)
 
-### 2. MakeMyTrip — Web Testing Assessment
+### 2. MakeMyTrip — Travel Website Testing
 
-A manual testing assessment exploring travel-platform user journeys, including login, flight and hotel search, form validation, navigation, UI checks and negative scenarios.
+An independent manual testing assessment covering user registration, login, flight booking and hotel booking functionality, with functional, UI, negative and basic security testing for input validation and usability.
 
 - [Read the MakeMyTrip case study](https://kalpshahtester.github.io/projects/makemytrip.html)
 - [View the assessment repository](https://github.com/kalpshahtester/MakeMyTrip-Testing-Assessment)
@@ -95,7 +95,7 @@ The professional profile is focused on **Manual QA and Web Testing**. Kalp is cu
 
 ## Education & Training
 
-- **Diploma in Information Technology** — Dr. S. & S. S. Ghandhy College of Engineering & Technology.
+- **Diploma in Information Technology** — Dr. S. & S.S. Gandhi College of Engineering & Technology, Surat.
 - **[Manual & Automation Tester](./TOPS_Certificate_Kalp_Shah.pdf)** — TOPS Technologies, issued 25 March 2026.
 - **[Test Engineer — Product Development, Grade A](./NSDC_Certificate_Kalp_Shah.pdf)** — Skill India / NSDC (training provider: TOPS Technologies), issued 27 March 2026.
 - Both PDF certificates can be opened from the portfolio's Training & Certificates cards; other supplementary course certificates are displayed separately.
