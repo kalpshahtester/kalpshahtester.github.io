@@ -50,13 +50,13 @@ let pending = false;
 function paint() {
   pending = false;
   const offset = scrollY;
-  if (offset <= 0) {
+  if (offset <= 0 || !Number.isFinite(offset)) {
     progress.style.removeProperty("transform");
     return;
   }
 
   const distance = document.documentElement.scrollHeight - innerHeight;
-  progress.style.transform = "scaleX(" + (distance > 0 ? Math.min(1, offset / distance) : 0) + ")";
+  progress.style.transform = "scaleX(" + (distance > 0 ? Math.max(0, Math.min(1, offset / distance)) : 0) + ")";
 }
 function schedulePaint() {
   if (!pending) {
@@ -107,7 +107,7 @@ async function updateInvestigation() {
     if (version !== sceneVersion) return;
     const dispose = await mountInspection(investigation);
     if (version === sceneVersion) disposeScene = dispose;
-    else dispose();
+    else dispose?.();
   } catch {
     // Original image captures and workbooks are available without WebGL.
   }
@@ -143,9 +143,10 @@ for (const button of deviceButtons) {
 
 const ruleTargets = ".inspection-steps article, .footer-primary";
 let motionLoading = false;
+let motionUnavailable = false;
 
 async function mountPortfolioMotion() {
-  if (motion.matches || motionLoading) return;
+  if (motion.matches || motionLoading || motionUnavailable) return;
   motionLoading = true;
 
   try {
@@ -197,6 +198,8 @@ async function mountPortfolioMotion() {
   } catch {
     // Native scrolling and the complete content are independent of motion.
     motionLoading = false;
+    motionUnavailable = true;
+    removeEventListener("scroll", startScrollMotion);
   }
 }
 
