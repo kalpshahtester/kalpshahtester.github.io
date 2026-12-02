@@ -117,8 +117,12 @@ try {
     assert.ok(await desktop.locator('[data-evidence-image="observed"]').isVisible());
   });
   await record("home / desktop", "Back-to-top control works", async () => {
+    await desktop.locator('.hud-nav nav a[href="#footer-contact"]').click();
+    assert.equal(new URL(desktop.url()).hash, "#footer-contact");
     await desktop.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await desktop.locator("#backToTop").click();
+    assert.equal(new URL(desktop.url()).hash, "", "Returning to top should clear the stale section fragment");
+    assert.ok(await desktop.locator(".hud-nav .brand").evaluate(el => document.activeElement === el), "Back to top should restore focus to the header brand");
     await desktop.waitForFunction(() => window.scrollY < 100, null, { timeout: 4000 });
   });
   await record("home / responsive matrix", "All home sections, cards and hero actions fit 280–3840px viewports", async () => {
@@ -291,6 +295,10 @@ try {
     assert.equal(await toggle.getAttribute("aria-expanded"), "false");
     assert.ok(!(await mobile.locator(".hud-nav nav").evaluate(el => el.classList.contains("open"))));
     assert.equal(new URL(mobile.url()).hash, "#work");
+    await toggle.click();
+    await mobile.locator('.hud-nav nav a[href="#footer-contact"]').focus();
+    await mobile.keyboard.press("Tab");
+    assert.equal(await toggle.getAttribute("aria-expanded"), "false", "Mobile navigation should close when keyboard focus leaves the header");
   });
   await record("home / mobile", "Mobile layout has no horizontal page overflow", async () => {
     const sizes = await mobile.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth, offenders: [...document.querySelectorAll("body *")].map(el => ({tag:el.tagName,cls:typeof el.className==="string"?el.className:"",id:el.id,left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)})).filter(x=>x.right>innerWidth+2||x.left < -2).slice(0,15) }));

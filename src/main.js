@@ -22,6 +22,12 @@ document.addEventListener("pointerdown", event => {
     setMenu(false);
   }
 });
+get("#siteHeader").addEventListener("focusout", event => {
+  if (compactNav.matches && menu.getAttribute("aria-expanded") === "true" &&
+      event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+    setMenu(false);
+  }
+});
 nav.addEventListener("click", event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || menu.getAttribute("aria-expanded") !== "true") return;
@@ -40,7 +46,9 @@ document.addEventListener("keydown", (event) => {
   }
 });
 get("#backToTop").addEventListener("click", () => {
-  get("#top").scrollIntoView();
+  // Remove stale section fragments so refreshing after returning to the top does not jump back.
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: motion.matches ? "instant" : "smooth" });
   get(".brand").focus({preventScroll:true});
 });
 

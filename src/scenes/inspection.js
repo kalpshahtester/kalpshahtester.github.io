@@ -22,7 +22,10 @@ export async function mountInspection(section) {
   const geometries = [];
   const loader = new THREE.TextureLoader();
   let trigger, resize;
+  let disposed = false;
   function dispose() {
+    if (disposed) return;
+    disposed = true;
     trigger?.kill();
     resize?.disconnect();
     canvas.removeEventListener("webglcontextlost", dispose);
