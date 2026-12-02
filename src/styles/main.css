@@ -190,8 +190,8 @@ button, fieldset { margin: 0; }
 .hero-availability { margin-top: 16px; color: var(--muted); font-size: .9rem; }
 .hero-portrait-panel { width: min(100%, 410px); justify-self: end; }
 .hero-portrait { overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-.profile-photo-wrap { display: block; aspect-ratio: 4 / 5; }
-.profile-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
+.profile-photo-wrap { display: block; aspect-ratio: 1 / 1; }
+.profile-photo { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .hero-portrait-caption {
   display: flex;
   justify-content: space-between;
@@ -723,4 +723,23 @@ button, fieldset { margin: 0; }
   .travel-diagram > span:not(.route-line) { padding-inline: 3px; font-size: .67rem; overflow-wrap: anywhere; }
   .travel-steps span { font-size: .67rem; }
   .device-model { box-shadow: 4px 5px 0 #c0c0c0; }
+}
+
+/* QA refinements: preserve the full portrait and keep contact content readable. */
+.hero-copy, .footer-contact-links a > span, .footer-availability { min-width: 0; }
+.hero-portrait-panel { width: min(100%, 440px); }
+.site-footer h2 { overflow-wrap: anywhere; }
+.footer-contact-links a > span { overflow-wrap: anywhere; }
+.footer-primary { row-gap: clamp(24px, 3vw, 44px); }
+.footer-separation-gap { height: clamp(48px, 6vw, 96px); }
+@media (max-width: 760px) {
+  .hero-portrait-panel { width: 100%; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero-portrait-panel { grid-template-columns: minmax(0, 280px); justify-content: center; }
+  .hero-portrait-caption { justify-content: space-between; }
+}
+@media (max-width: 340px) {
+  .case-chapters a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; overflow-wrap: anywhere; }
+  .hero-actions > .button { overflow-wrap: anywhere; }
 }
