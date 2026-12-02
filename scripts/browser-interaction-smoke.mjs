@@ -31,6 +31,7 @@ try {
     const image = desktop.locator(".profile-photo");
     await image.waitFor({ state: "visible" });
     assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0), "Profile portrait did not load");
+    assert.equal(await image.evaluate(el => getComputedStyle(el).objectFit), "contain", "The entire portrait should remain visible without cropping");
     assert.equal(await desktop.locator("header#siteHeader a.brand").getAttribute("aria-label"), null);
     assert.equal(await desktop.locator("header#siteHeader a.brand").getAttribute("aria-labelledby"), null);
     assert.equal(await desktop.locator("footer#footer-contact a.brand").getAttribute("aria-label"), null);
@@ -120,8 +121,8 @@ try {
     await desktop.locator("#backToTop").click();
     await desktop.waitForFunction(() => window.scrollY < 100, null, { timeout: 4000 });
   });
-  await record("home / responsive matrix", "All home sections, cards and hero actions fit 280–1920px viewports", async () => {
-    const widths = [280, 320, 360, 390, 412, 430, 540, 768, 850, 1024, 1280, 1366, 1920];
+  await record("home / responsive matrix", "All home sections, cards and hero actions fit 280–3840px viewports", async () => {
+    const widths = [280, 320, 360, 390, 412, 430, 540, 768, 850, 1024, 1280, 1366, 1920, 3440, 3840];
     for (const width of widths) {
       await desktop.setViewportSize({ width, height: 900 });
       const metrics = await desktop.evaluate(() => {
@@ -207,9 +208,11 @@ try {
           cardGroups,
           textOverflows,
           sectionSpacing,
+          footerGap: document.querySelector(".footer-separation-gap").getBoundingClientRect().height,
           wideNodes
         };
       });
+      assert.ok(metrics.footerGap >= 47, width + "px missing separation before contact footer");
       assert.ok(metrics.documentWidth <= width + 1, width + "px document overflow: " + JSON.stringify(metrics));
       assert.ok(metrics.bodyWidth <= width + 1, width + "px body overflow: " + JSON.stringify(metrics));
       assert.ok(metrics.headerWidth <= width + 1, width + "px navigation overflow: " + JSON.stringify(metrics));
