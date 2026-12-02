@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/src/styles/main.css" />
     <noscript>
       <style>
-        #main .evidence-switch[hidden], #main .device-controls, #footer-contact #backToTop { display: none; }
+        #main .evidence-switch[hidden], #main .device-controls, #footer-contact #backToTop, #qa-boundary, #qa-stage, label[for="qa-stage"] { display: none; }
         @media (max-width: 1024px) {
           header.hud-nav { position: static; flex-wrap: wrap; }
           .hud-nav #primaryNav { position: static; display: flex; width: 100%; padding: 0; border: 0; box-shadow: none; }
@@ -27,6 +27,8 @@
     <meta property="og:title" content="Kalp Shah — Manual QA Tester | Web &amp; WordPress QA" />
     <meta property="og:description" content="Manual QA for WordPress and e-commerce. See how Kalp Shah tests user journeys, documents defects and verifies fixes." />
     <meta property="og:url" content="https://kalpshahtester.github.io/" />
+    <meta property="og:image:alt" content="Portrait of Kalp Shah, Manual QA Tester" />
+    <meta name="twitter:image:alt" content="Portrait of Kalp Shah, Manual QA Tester" />
     <meta property="og:image" content="https://kalpshahtester.github.io/Kalp%20Shah%20Profile%20Photo.png" />
     <title>Kalp Shah — Manual QA Tester | Web &amp; WordPress QA</title>
     <script type="application/ld+json">
@@ -37,7 +39,7 @@
         "url": "https://kalpshahtester.github.io/",
         "image": "https://kalpshahtester.github.io/Kalp%20Shah%20Profile%20Photo.png",
         "jobTitle": "Manual QA Tester",
-        "description": "Manual QA Tester with experience testing WordPress and e-commerce sites, documenting reproducible defects and verifying fixes. Open to roles in Ahmedabad or remote.",
+        "description": "Manual QA Tester with experience testing WordPress and e-commerce sites, documenting reproducible defects and verifying fixes. Open to roles in Ahmedabad.",
         "email": "mailto:manualtesterkalpshah@gmail.com",
         "telephone": "+918160426134",
         "address": {
@@ -84,7 +86,7 @@
             <a class="button resume-download-button" id="resumeDownloadButton" href="/Kalp%20Shah%20Manual%20Tester%20Resume.pdf" download="Kalp-Shah-Manual-QA-Tester-Resume.pdf" aria-label="Download Resume. Kalp Shah’s Manual QA Tester résumé (PDF).">Download Resume</a>
             <a class="button hero-linkedin" href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer" aria-label="View Kalp Shah’s LinkedIn profile">LinkedIn profile</a>
           </div>
-          <p class="hero-availability">Open to QA roles in Ahmedabad or remote</p>
+          <p class="hero-availability">Open to QA roles in Ahmedabad</p>
         </div>
         <div class="hero-portrait-panel">
           <figure class="hero-portrait">
@@ -130,7 +132,7 @@
  <div class="section-wrap">
   <h2 id="investigation-title">How I isolated the defect</h2>
   <p class="investigation-intro">I kept the test steps the same and changed the account. That isolated the mismatch and gave the defect report a clear comparison.</p>
-  <nav class="case-chapters" aria-label="Defect investigation stages"><a href="#inspection-baseline"><span>01</span> Baseline</a><a href="#inspection-comparison"><span>02</span> Compare</a><a href="#inspection-finding"><span>03</span> Report</a></nav><div class="investigation-layout">
+  <nav class="case-chapters" aria-label="Defect investigation stages"><a href="#inspection-baseline" aria-current="location"><span>01</span> Baseline</a><a href="#inspection-comparison"><span>02</span> Compare</a><a href="#inspection-finding"><span>03</span> Report</a></nav><div class="investigation-layout">
    <figure class="inspection-stage">
     <div class="inspection-viewport"><img src="/assets/standard_user.webp" srcset="/assets/standard_user-360.webp 360w, /assets/standard_user-640.webp 640w, /assets/standard_user.webp 960w" sizes="(max-width: 700px) 90vw, (max-width: 760px) 640px, (max-width: 1420px) 50vw, 710px" loading="lazy" decoding="async" alt="SauceDemo inventory in the standard account" width="960" height="610"><canvas aria-hidden="true"></canvas></div>
     <figcaption><span>SauceDemo · Products</span><span id="inspection-caption">Standard account</span></figcaption>
@@ -181,13 +183,13 @@
         </div>
         <p>Select a certificate to view the original.</p>
       </div></div></div></section>
-<section class="content-section section-wrap" id="qa-lab" aria-labelledby="lab-title"><div class="section-heading"><h2 id="lab-title">Practice QA lab</h2><p>Try practice exercises for test design and defect reporting.</p></div><div class="toolkit-grid lab-grid"><article><h3>Boundary value analysis</h3><p>Requirement: quantity must be an integer from 1 to 10.</p><form id="qa-boundary"><label for="qa-value">Test quantity</label><input id="qa-value" type="text" inputmode="text" aria-describedby="qa-quantity-help" autocomplete="off"><small id="qa-quantity-help">Try 0, 1, 10, 11, a decimal, text or an empty value.</small><button class="button" type="submit">Evaluate</button><p id="qa-result" role="status"></p></form></article><article><h3>Find the defect</h3><p>Expected: an invalid password must prevent sign-in. Observed: sign-in succeeds.</p><details><summary>Reveal analysis</summary><p>Functional defect: authentication accepts invalid credentials. Potentially critical; confirm reproducibility and security impact before assigning final severity.</p></details></article><article><h3>Bug lifecycle</h3><p>Explore a typical defect workflow.</p><label for="qa-stage">Defect status</label><select id="qa-stage"><option>New</option><option>In progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select><p id="qa-stage-result" role="status">Record reproduction steps and evidence.</p></article><article><h3>Test evidence</h3><p>Explore original test cases, execution records and defect documentation.</p><a class="button" href="/projects/saucedemo.html">View project evidence</a><p><a href="https://github.com/kalpshahtester/kalpshahtester.github.io/actions">View actual portfolio CI results</a></p></article></div></section>
+<section class="content-section section-wrap" id="qa-lab" aria-labelledby="lab-title"><div class="section-heading"><h2 id="lab-title">Practice QA lab</h2><p>Try practice exercises for test design and defect reporting.</p><noscript><p>Interactive exercises require JavaScript. Valid quantities are whole numbers from 1 to 10; defects should be retested before closure.</p></noscript></div><div class="toolkit-grid lab-grid"><article><h3>Boundary value analysis</h3><p>Requirement: quantity must be an integer from 1 to 10.</p><form id="qa-boundary"><label for="qa-value">Test quantity</label><input id="qa-value" type="text" inputmode="text" aria-describedby="qa-quantity-help" autocomplete="off"><small id="qa-quantity-help">Try 0, 1, 10, 11, a decimal, text or an empty value.</small><button class="button" type="submit">Evaluate</button><p id="qa-result" role="status"></p></form></article><article><h3>Find the defect</h3><p>Expected: an invalid password must prevent sign-in. Observed: sign-in succeeds.</p><details><summary>Reveal analysis</summary><p>Functional defect: authentication accepts invalid credentials. Potentially critical; confirm reproducibility and security impact before assigning final severity.</p></details></article><article><h3>Bug lifecycle</h3><p>Explore a typical defect workflow.</p><label for="qa-stage">Defect status</label><select id="qa-stage"><option>New</option><option>In progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select><p id="qa-stage-result" role="status">Record reproduction steps and evidence.</p></article><article><h3>Test evidence</h3><p>Explore original test cases, execution records and defect documentation.</p><a class="button" href="/projects/saucedemo.html">View project evidence</a><p><a href="https://github.com/kalpshahtester/kalpshahtester.github.io/actions">View actual portfolio CI results</a></p></article></div></section>
 </main>
     <div class="footer-separation-gap" aria-hidden="true"></div>
     <footer class="site-footer section-wrap" id="footer-contact" aria-label="Contact and portfolio footer">
   <h2>Let’s talk about QA.</h2><div class="footer-primary">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">K<span>.</span></span><span class="brand-copy">KALP SHAH<small>MANUAL QA TESTER</small></span></a>
-    <div class="footer-availability"><span class="footer-label">Open to QA roles</span><p>Manual QA Tester · Web &amp; WordPress QA<br />Ahmedabad on-site or remote / WFH, Gujarat, India</p></div>
+    <div class="footer-availability"><span class="footer-label">Open to QA roles</span><p>Manual QA Tester · Web &amp; WordPress QA<br />Ahmedabad, Gujarat, India</p></div>
     <nav class="footer-contact-links" aria-label="Contact and professional links">
       <a href="mailto:manualtesterkalpshah@gmail.com"><span><strong>Email</strong><small>manualtesterkalpshah@gmail.com</small></span></a>
       <a href="https://www.linkedin.com/in/kalp-shah-software-tester/" target="_blank" rel="noopener noreferrer"><span><strong>LinkedIn</strong><small>Professional profile</small></span></a>
@@ -195,7 +197,7 @@
       <a href="https://wa.me/918160426134?text=Hello%20Kalp%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><span><strong>WhatsApp</strong><small>+91 81604 26134</small></span></a>
     </nav>
   </div>
-  <div class="footer-bottom"><span>KALP SHAH © <span id="year"></span></span><button id="backToTop" type="button" aria-label="Back to top">↑</button></div>
+  <div class="footer-bottom"><span>KALP SHAH © <span id="year">2026</span></span><button id="backToTop" type="button" aria-label="Back to top">↑</button></div>
 </footer>
     <script type="module" src="/src/main.js"></script>
   
