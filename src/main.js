@@ -175,7 +175,7 @@ async function mountPortfolioMotion() {
         });
       }
 
-      const revealTargets = ".work-body, .education-panel, .site-footer h2";
+      const revealTargets = ".career-highlights dl > div, .section-heading h2, .timeline article, .work-body, .professional-case, .approach-track article, .toolkit-grid article, .education-panel, .editorial-profile h2, .portfolio-verification h2, .site-footer h2";
       for (const target of document.querySelectorAll(revealTargets)) {
         gsap.fromTo(target, { y: 12 }, {
           y: 0,
@@ -194,15 +194,7 @@ async function mountPortfolioMotion() {
       });
     });
 
-    media.add("(min-width: 1025px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.to(".hero-portrait", {
-        y: -14,
-        rotationY: -5,
-        transformPerspective: 950,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-      });
-    });
+    // Keep the authentic portrait stationary; depth is reserved for project evidence.
   } catch {
     // Native scrolling and the complete content are independent of motion.
     motionLoading = false;
@@ -220,3 +212,32 @@ addEventListener("scroll", startScrollMotion, { passive: true });
 addEventListener("hashchange", startScrollMotion);
 motion.addEventListener("change", startScrollMotion);
 if (location.hash) startScrollMotion();
+
+const copyEmail = get("#copyEmail");
+if (copyEmail && navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  copyEmail.addEventListener("click", async () => {
+    try {
+      const mail = get('.footer-contact-links a[href^="mailto:"]').getAttribute("href").slice(7);
+      await navigator.clipboard.writeText(mail);
+      get("#copyEmailStatus").textContent = "Email address copied.";
+    } catch {
+      get("#copyEmailStatus").textContent = "Could not copy. Use the email link above.";
+    }
+  });
+}
+const sectionLinks = [...nav.querySelectorAll('a[href^="#"]:not(.nav-resume)')];
+let navFrame = 0;
+function updateActiveNav() {
+  navFrame = 0;
+  const visible = sectionLinks.map(link => ({link,target:document.getElementById(link.hash.slice(1))})).filter(item=>item.target).sort((a,b)=>a.target.getBoundingClientRect().top-b.target.getBoundingClientRect().top);
+  const active = visible.filter(item=>item.target.getBoundingClientRect().top<=Math.min(180,innerHeight*.3)).at(-1);
+  for (const link of sectionLinks) {
+    if (link===active?.link) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  }
+}
+function scheduleActiveNav(){if(!navFrame)navFrame=requestAnimationFrame(updateActiveNav);}
+addEventListener("scroll",scheduleActiveNav,{passive:true});
+addEventListener("resize",scheduleActiveNav);
+scheduleActiveNav();

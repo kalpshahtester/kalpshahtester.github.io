@@ -18,6 +18,7 @@ for (const file of [
   "Kalp Shah HCL GUVI Certification.png",
   "Kalp Shah Generative AI Mastermind Course Certificate.jpeg",
   "Kalp Shah Outskill Certificate.png",
+  "404.html",
   "favicon.ico",
   "favicon.svg",
   "robots.txt",

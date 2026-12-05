@@ -224,3 +224,17 @@
 .case-metrics span,.summary-line span,.summary-line strong{font-size:.75rem;overflow-wrap:anywhere}
 @media(max-width:700px){.case-title{font-size:clamp(2.25rem,10vw,3.5rem);line-height:1.05}.case-content{gap:28px}.case-topic-strip{font-size:.75rem}.case-hero-grid{margin:24px 0 32px}.case-hero{padding-bottom:36px}.case-section h2{font-size:clamp(1.8rem,8vw,3rem)}}
 @media(max-width:360px){.case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.case-metrics>div{padding:12px}.case-metrics>div:nth-child(odd){border-left:0}.case-metrics>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* Editorial refinement — quieter project pages, readable case-study metadata. */
+.case-page { --paper:#f7f6f2; --white:#f7f6f2; --muted:#d0ceca; --quiet:#c1bfb9; }
+.case-summary-card { background:#252522; box-shadow:none; border-radius:5px; }
+.case-breadcrumbs,.case-sidebar>a,.summary-line span,.summary-line strong,.case-metrics span,.case-topic-strip,.summary-label,.summary-footer { font-size:.78rem; letter-spacing:.025em; }
+.case-lead { font-size:1.06rem; }
+.case-section>p { line-height:1.75; }
+.case-metrics-note { font-size:.85rem; }
+.case-summary-card .summary-line { align-items:flex-start; }
+.case-summary-card .summary-line strong { overflow-wrap:anywhere; min-width:0; }
+@media(max-width:600px) {
+  .case-metrics span { overflow-wrap:anywhere; font-size:.75rem; }
+  .case-topic-strip { gap:8px; }
+}
