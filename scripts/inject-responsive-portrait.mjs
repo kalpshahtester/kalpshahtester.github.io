@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pngDimensions } from "./portrait-integrity.mjs";
 
 const outputPath = path.resolve("dist/index.html");
 assert.ok(fs.existsSync(outputPath), "Built homepage is missing. Run the Vite build first.");
 
 let html = fs.readFileSync(outputPath, "utf8");
+const {width, height} = pngDimensions(fs.readFileSync(path.resolve("Kalp Shah Profile Photo.png")));
+html = html.replace(/(<img\b[^>]*class="profile-photo"[^>]*\bwidth=")\d+("\s+height=")\d+(")/, (_,a,b,c)=>a+width+b+height+c);
 const sourceSet = [
   "/assets/images/kalp-shah-profile-320.webp 320w",
   "/assets/images/kalp-shah-profile-640.webp 640w",

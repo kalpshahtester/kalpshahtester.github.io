@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { pngDimensions } from "./portrait-integrity.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -185,3 +186,6 @@ for (const page of pages) {
 }
 
 console.log("Portfolio source audit passed: 3 routes, links/fragments, ARIA references, image alternatives, social metadata, CSS structure and public assets.");
+
+const portraitMaster = pngDimensions(fs.readFileSync(path.join(root, "Kalp Shah Profile Photo.png")));
+assert.ok(portraitMaster.width >= 960, "Profile image master must be at least 960 pixels wide");

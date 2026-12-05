@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { pngDimensions, assertCompleteWebP } from "./portrait-integrity.mjs";
 
 const baseURL = (process.env.BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
@@ -112,6 +113,8 @@ for (const asset of localAssets) {
   if (rule) {
     assert.match(result.contentType, rule.pattern, asset + " returned an unexpected MIME type: " + result.contentType);
   }
+  if (pathname === "/kalp%20shah%20profile%20photo.png") { pngDimensions(result.bytes); assertions++; }
+  if (pathname.endsWith(".webp")) { assertCompleteWebP(result.bytes); assertions++; }
   if (pathname.endsWith(".pdf")) {
     assert.equal(result.bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Résumé resource is not a valid PDF");
   }

@@ -290,3 +290,7 @@ Homepage Lighthouse performance remains an improvement area. Scores can vary bet
 <p align="center">
   <sub>Built to present practical manual QA work, clear testing evidence and a commitment to dependable web experiences.</sub>
 </p>
+
+### Profile portrait maintenance
+
+`Kalp Shah Profile Photo.png` is the single canonical source for the homepage, social metadata and responsive WebP generation. Replace only that file with a complete square or portrait PNG at least 960 pixels wide; the build preserves the actual aspect ratio and generates all responsive versions. Do not commit partial image bytes or manually overwrite generated variants. The image integrity checks reject truncated PNG and WebP assets. The previous full studio portrait was restored after the 5 December 2026 partial image upload; the newer approved square portrait still requires a complete upload.

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pngDimensions, assertCompleteWebP } from "./portrait-integrity.mjs";
 
 const dist = path.resolve("dist");
 const required = [
@@ -60,10 +61,14 @@ const bundledCss = cssFiles
 assert.ok(bundledCss.includes(".hud-nav") && bundledCss.includes(".hero"), "Production CSS lacks core portfolio selectors");
 
 const originalPng = fs.readFileSync(path.join(dist, "Kalp Shah Profile Photo.png"));
+const {width: portraitWidth, height: portraitHeight} = pngDimensions(originalPng);
+assert.deepEqual(originalPng, fs.readFileSync("Kalp Shah Profile Photo.png"), "Public PNG must match the source portrait exactly");
+assert.match(html, new RegExp(`class="profile-photo"[^>]*width="${portraitWidth}"[^>]*height="${portraitHeight}"`), "Portrait HTML must preserve the master image aspect ratio");
 assert.deepEqual([...originalPng.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], "Original profile photo must remain a PNG");
 for (const width of [320, 640, 768, 960]) {
   const portraitPath = path.join(dist, "assets/images/kalp-shah-profile-" + width + ".webp");
   const portrait = fs.readFileSync(portraitPath);
+  assertCompleteWebP(portrait);
   assert.equal(portrait.toString("ascii", 0, 4), "RIFF", width + "px portrait must be a RIFF container");
   assert.equal(portrait.toString("ascii", 8, 12), "WEBP", width + "px portrait must be WebP");
   assert.ok(portrait.length > 0 && portrait.length < originalPng.length, width + "px WebP must be smaller than the original PNG");
