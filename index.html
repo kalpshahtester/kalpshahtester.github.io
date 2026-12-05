@@ -90,7 +90,7 @@
         </div>
         <div class="hero-portrait-panel">
           <figure class="hero-portrait">
-            <picture class="profile-photo-wrap"><img class="profile-photo" src="/Kalp%20Shah%20Profile%20Photo.png" alt="Portrait of Kalp Shah, Manual QA Tester" width="1300" height="1625" fetchpriority="high" loading="eager" decoding="async" /></picture>
+            <picture class="profile-photo-wrap"><img class="profile-photo" src="/Kalp%20Shah%20Profile%20Photo.png?v=519d48b9" alt="Portrait of Kalp Shah, Manual QA Tester" width="1300" height="1625" fetchpriority="high" loading="eager" decoding="async" /></picture>
           </figure>
           <p class="hero-portrait-caption" aria-hidden="true"><strong>Kalp Shah</strong><span>Manual QA Tester</span></p>
         </div>
@@ -215,7 +215,7 @@ const stage=document.querySelector('#qa-stage');const descriptions=['Record repr
  const motion=matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)');
  let pending=false;
  function progress(el){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return null;return Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/(innerHeight/2)))}
- function paint(){pending=false;if(!motion.matches){deck.style.removeProperty('--case-pitch');deck.style.removeProperty('--case-yaw');deck.style.removeProperty('--case-lift');windows.forEach(w=>w.style.removeProperty('--project-pitch'));return}const p=progress(deck);if(p!==null){deck.style.setProperty('--case-pitch',(p*4).toFixed(2)+'deg');deck.style.setProperty('--case-yaw',(p*-6).toFixed(2)+'deg');deck.style.setProperty('--case-lift',(p*9).toFixed(1)+'px')}windows.forEach(w=>{const q=progress(w);if(q!==null)w.style.setProperty('--project-pitch',(q*5).toFixed(2)+'deg')})}
+ function paint(){pending=false;if(!deck)return;if(!motion.matches){deck.style.removeProperty('--case-pitch');deck.style.removeProperty('--case-yaw');deck.style.removeProperty('--case-lift');windows.forEach(w=>w.style.removeProperty('--project-pitch'));return}const p=progress(deck);if(p!==null){deck.style.setProperty('--case-pitch',(p*4).toFixed(2)+'deg');deck.style.setProperty('--case-yaw',(p*-6).toFixed(2)+'deg');deck.style.setProperty('--case-lift',(p*9).toFixed(1)+'px')}windows.forEach(w=>{const q=progress(w);if(q!==null)w.style.setProperty('--project-pitch',(q*5).toFixed(2)+'deg')})}
  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});motion.addEventListener('change',schedule);schedule();
  const links=[...document.querySelectorAll('.case-chapters a')];const targets=links.map(a=>document.getElementById(a.hash.slice(1)));
