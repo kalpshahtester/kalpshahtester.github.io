@@ -81,8 +81,8 @@ assert.ok(fallbackSrc, "Profile photo must specify its PNG fallback");
 const fallbackUrl = new URL(fallbackSrc, "https://kalpshahtester.github.io/");
 assert.equal(fallbackUrl.origin, "https://kalpshahtester.github.io", "Profile fallback must be hosted on the portfolio");
 assert.equal(decodeURIComponent(fallbackUrl.pathname), "/Kalp Shah Profile Photo.png", "Original profile PNG must remain the portrait fallback");
-assert.match(html, /<source type="image\/webp" srcset="[^"]*kalp-shah-profile-320\.webp 320w[^"]*"/, "Homepage must provide responsive WebP portrait candidates");
-assert.match(html, /<link rel="preload" as="image" type="image\/webp"[^>]*href="\/assets\/images\/kalp-shah-profile-768\.webp"/, "Homepage must preload the responsive portrait");
+assert.match(html, /<source type="image\/webp" srcset="[^"]*kalp-shah-profile-320\.webp\?v=[a-f0-9]{12} 320w[^"]*"/, "Homepage must provide responsive WebP portrait candidates");
+assert.match(html, /<link rel="preload" as="image" type="image\/webp"[^>]*href="\/assets\/images\/kalp-shah-profile-768\.webp\?v=[a-f0-9]{12}"/, "Homepage must preload the responsive portrait");
 assert.match(html, /class="certificate-card"/, "Built homepage missing certificate gallery");
 
 for (const route of ["/projects/saucedemo.html", "/projects/makemytrip.html"]) {

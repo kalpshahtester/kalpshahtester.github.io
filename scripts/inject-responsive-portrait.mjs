@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { pngDimensions } from "./portrait-integrity.mjs";
 
@@ -7,13 +8,17 @@ const outputPath = path.resolve("dist/index.html");
 assert.ok(fs.existsSync(outputPath), "Built homepage is missing. Run the Vite build first.");
 
 let html = fs.readFileSync(outputPath, "utf8");
-const {width, height} = pngDimensions(fs.readFileSync(path.resolve("Kalp Shah Profile Photo.png")));
+const master = fs.readFileSync(path.resolve("Kalp Shah Profile Photo.png"));
+const {width, height} = pngDimensions(master);
+const version = createHash("sha256").update(master).digest("hex").slice(0, 12);
+const versioned = (url) => url + "?v=" + version;
+html = html.replace(/(Kalp%20Shah%20Profile%20Photo\.png)(?:\?v=[a-f0-9]+)?/g, (_, url) => versioned(url));
 html = html.replace(/(<img\b[^>]*class="profile-photo"[^>]*\bwidth=")\d+("\s+height=")\d+(")/, (_,a,b,c)=>a+width+b+height+c);
 const sourceSet = [
-  "/assets/images/kalp-shah-profile-320.webp 320w",
-  "/assets/images/kalp-shah-profile-640.webp 640w",
-  "/assets/images/kalp-shah-profile-768.webp 768w",
-  "/assets/images/kalp-shah-profile-960.webp 960w"
+  versioned("/assets/images/kalp-shah-profile-320.webp") + " 320w",
+  versioned("/assets/images/kalp-shah-profile-640.webp") + " 640w",
+  versioned("/assets/images/kalp-shah-profile-768.webp") + " 768w",
+  versioned("/assets/images/kalp-shah-profile-960.webp") + " 960w"
 ].join(", ");
 const sizes = "(max-width: 760px) 280px, (max-width: 1170px) 33vw, 440px";
 const sourceTag = '<source type="image/webp" srcset="' + sourceSet + '" sizes="' + sizes + '" />';
@@ -28,7 +33,7 @@ assert.ok(pictureContents.includes('class="profile-photo"'), "Profile portrait f
 assert.ok(!pictureContents.includes('type="image/webp"'), "Responsive portrait source has already been injected.");
 html = html.slice(0, start) + pictureStart + sourceTag + pictureContents + pictureEnd + html.slice(end + pictureEnd.length);
 
-const preload = '<link rel="preload" as="image" type="image/webp" href="/assets/images/kalp-shah-profile-768.webp" imagesrcset="' + sourceSet + '" imagesizes="' + sizes + '" fetchpriority="high" />';
+const preload = '<link rel="preload" as="image" type="image/webp" href="' + versioned("/assets/images/kalp-shah-profile-768.webp") + '" imagesrcset="' + sourceSet + '" imagesizes="' + sizes + '" fetchpriority="high" />';
 const canonical = '<link rel="canonical" href="https://kalpshahtester.github.io/" />';
 assert.ok(html.includes(canonical), "Could not locate canonical link for the image preload.");
 html = html.replace(canonical, canonical + "\n    " + preload);
