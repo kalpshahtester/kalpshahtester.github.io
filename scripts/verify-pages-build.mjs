@@ -74,7 +74,13 @@ for (const width of [320, 640, 768, 960]) {
   assert.ok(portrait.length > 0 && portrait.length < originalPng.length, width + "px WebP must be smaller than the original PNG");
 }
 assert.match(html, /class="hero-portrait"/, "Built homepage missing portrait figure");
-assert.ok(html.includes('src="/Kalp%20Shah%20Profile%20Photo.png"') || html.includes('src="/Kalp Shah Profile Photo.png"'), "Original profile PNG must remain the portrait fallback");
+const portraitTag = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]).find(tag => /\bclass="profile-photo"/.test(tag));
+assert.ok(portraitTag, "Built homepage missing profile photo element");
+const fallbackSrc = portraitTag.match(/\bsrc="([^"]+)"/i)?.[1];
+assert.ok(fallbackSrc, "Profile photo must specify its PNG fallback");
+const fallbackUrl = new URL(fallbackSrc, "https://kalpshahtester.github.io/");
+assert.equal(fallbackUrl.origin, "https://kalpshahtester.github.io", "Profile fallback must be hosted on the portfolio");
+assert.equal(decodeURIComponent(fallbackUrl.pathname), "/Kalp Shah Profile Photo.png", "Original profile PNG must remain the portrait fallback");
 assert.match(html, /<source type="image\/webp" srcset="[^"]*kalp-shah-profile-320\.webp 320w[^"]*"/, "Homepage must provide responsive WebP portrait candidates");
 assert.match(html, /<link rel="preload" as="image" type="image\/webp"[^>]*href="\/assets\/images\/kalp-shah-profile-768\.webp"/, "Homepage must preload the responsive portrait");
 assert.match(html, /class="certificate-card"/, "Built homepage missing certificate gallery");
