@@ -47,7 +47,9 @@ try {
       current: el.currentSrc,
       webpSrcset: el.closest("picture")?.querySelector('source[type="image/webp"]')?.getAttribute("srcset") || ""
     }));
-    assert.match(portraitDetails.fallback, /Kalp(?:%20|\s)Shah(?:%20|\s)Profile(?:%20|\s)Photo\.png$/i, "Original profile PNG must remain the fallback asset");
+    const fallbackUrl = new URL(portraitDetails.fallback, desktop.url());
+    assert.equal(fallbackUrl.origin, new URL(desktop.url()).origin, "Profile fallback must use the portfolio origin");
+    assert.equal(decodeURIComponent(fallbackUrl.pathname), "/Kalp Shah Profile Photo.png", "Original profile PNG must remain the fallback asset");
     assert.match(portraitDetails.webpSrcset, /kalp-shah-profile-320\.webp 320w/, "Responsive WebP portrait source is missing");
     assert.match(portraitDetails.current, /\/assets\/images\/kalp-shah-profile-(320|640|768|960)\.webp$/i, "Browser should select an optimized WebP portrait");
     assert.equal(await image.getAttribute("alt"), "Portrait of Kalp Shah, Manual QA Tester", "Portrait alternative text is missing or inaccurate");
