@@ -50,8 +50,8 @@ try {
     const fallbackUrl = new URL(portraitDetails.fallback, desktop.url());
     assert.equal(fallbackUrl.origin, new URL(desktop.url()).origin, "Profile fallback must use the portfolio origin");
     assert.equal(decodeURIComponent(fallbackUrl.pathname), "/Kalp Shah Profile Photo.png", "Original profile PNG must remain the fallback asset");
-    assert.match(portraitDetails.webpSrcset, /kalp-shah-profile-320\.webp 320w/, "Responsive WebP portrait source is missing");
-    assert.match(portraitDetails.current, /\/assets\/images\/kalp-shah-profile-(320|640|768|960)\.webp$/i, "Browser should select an optimized WebP portrait");
+    assert.match(portraitDetails.webpSrcset, /kalp-shah-profile-320\.webp(?:\?v=[a-f0-9]+)? 320w/, "Responsive WebP portrait source is missing");
+    assert.match(portraitDetails.current, /\/assets\/images\/kalp-shah-profile-(320|640|768|960)\.webp(?:\?v=[a-f0-9]+)?$/i, "Browser should select an optimized WebP portrait");
     assert.equal(await image.getAttribute("alt"), "Portrait of Kalp Shah, Manual QA Tester", "Portrait alternative text is missing or inaccurate");
     const linkedin = desktop.locator(".hero-linkedin");
     assert.equal(await linkedin.getAttribute("href"), "https://www.linkedin.com/in/kalp-shah-software-tester/", "Hero LinkedIn destination is incorrect");
