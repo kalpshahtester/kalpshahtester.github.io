@@ -287,14 +287,14 @@ try {
     assert.equal(await toggle.getAttribute("aria-expanded"), "false", "Escape should close the mobile menu");
     assert.ok(await toggle.evaluate(el => document.activeElement === el), "Escape should restore focus to the menu button");
     await toggle.press("Enter");
-    const workLink = mobile.locator('.hud-nav nav a[href="#work"]');
+    const workLink = mobile.locator('.hud-nav nav a[href="#experience"]');
     await mobile.keyboard.press("Tab");
     assert.ok(await workLink.evaluate(el => document.activeElement === el), "Tab from the open menu button should reach its first link");
     await workLink.press("Enter");
-    assert.equal(await mobile.evaluate(() => document.activeElement?.id), "work", "Focus should follow the selected section");
+    assert.equal(await mobile.evaluate(() => document.activeElement?.id), "experience", "Focus should follow the selected section");
     assert.equal(await toggle.getAttribute("aria-expanded"), "false");
     assert.ok(!(await mobile.locator(".hud-nav nav").evaluate(el => el.classList.contains("open"))));
-    assert.equal(new URL(mobile.url()).hash, "#work");
+    assert.equal(new URL(mobile.url()).hash, "#experience");
     await toggle.click();
     await mobile.locator('.hud-nav nav a[href="#footer-contact"]').focus();
     await mobile.keyboard.press("Tab");
