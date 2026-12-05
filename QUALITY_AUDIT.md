@@ -1,4 +1,7 @@
-# Portfolio quality audit — 24 November 2026
+# Portfolio quality audit — 24 November 2026 (historical baseline)
+
+> **Current review note — 5 December 2026:** This document preserves measurements from 24 November; its historical Lighthouse scores and portrait sizes are **not** measurements of the new 5 December portrait. The canonical source PNG was replaced with the approved 1254 × 1254 image. The 5 December Vite deployment, production HTTP smoke and production Lighthouse workflows succeeded. Browser and quality checks initially failed because their assertions did not accept portrait URLs containing version queries. The regression script was corrected in commit `a875860`; follow the [current workflow runs](https://github.com/kalpshahtester/kalpshahtester.github.io/actions) for definitive post-fix results. GitHub Pages still requires changing its Source setting to GitHub Actions to avoid duplicate deployments.
+
 
 ## Release under review
 
@@ -49,7 +52,7 @@ A prior production trace recorded a 7.4 s homepage LCP and large image-format/re
 
 ## Profile image optimization
 
-The original profile image remains unchanged as the `<img>` fallback and social metadata image. The Vite build now generates responsive WebP variants from that exact source and injects a WebP `<source>` plus responsive preload into the built homepage.
+For the 24 November measurement, the then-current profile image was unchanged as the `<img>` fallback and social metadata image. On 5 December, the source PNG was replaced with the approved newer portrait. The Vite build now generates responsive WebP variants from that exact source and injects a WebP `<source>` plus responsive preload into the built homepage.
 
 | Asset | Size | Reduction vs. original PNG |
 |---|---:|---:|
@@ -58,7 +61,7 @@ The original profile image remains unchanged as the `<img>` fallback and social 
 | WebP 640×640 | 24,148 bytes | 97.8% smaller |
 | WebP 768×768 | 39,892 bytes | 96.4% smaller |
 
-The generated portrait was visually inspected against the original. It is a format conversion and proportional resize only; no retouching, face reshaping or identity changes were made. The browser regression test verifies that supported browsers select one of the WebP variants while the original PNG remains the fallback.
+The November generated portrait was visually inspected against the November original. It is a format conversion and proportional resize only; no retouching, face reshaping or identity changes were made. The browser regression test verifies that supported browsers select one of the WebP variants while the original PNG remains the fallback.
 
 ## Fixes in this audit
 
@@ -75,7 +78,7 @@ An earlier production browser run exposed the deployment-ordering issue when the
 
 ## Content accuracy
 
-- Current role: Manual QA Tester at NXS Infotech Private Limited (May 2026–Present).
+- Most recent role: Manual QA Tester at NXS Infotech Private Limited (May 2026–November 2026).
 - Previous role: Computer Engineer / IT Support at J. B. And Brothers Pvt. Ltd. (June 2020–January 2025).
 - Manual Testing training: TOPS Technologies (April–September 2025).
 - SauceDemo is identified as a public practice application, not production client work. Its figures refer to that practice project.
@@ -91,7 +94,7 @@ Changing **Settings → Pages → Build and deployment → Source → GitHub Act
 
 ## Validation boundaries and remaining work
 
-- Automated source, build, route, local-resource, interaction and configured responsive checks passed.
+- Automated source, build, route, local-resource, interaction and configured responsive checks passed **for the 24 November validated commit**. The December portrait update requires fresh regression confirmation.
 - Physical iOS/Android device review, keyboard-only review with assistive technology and screen-reader testing have not been performed in this audit.
 - No direct physical-device or human visual browser review was performed. Live verification used GitHub Actions HTTP smoke, Playwright and Lighthouse; the profile WebP output was inspected against the original image.
 - Performance is no longer the main open issue. The remaining improvement is the manual Pages source change to GitHub Actions and a later clean audit to confirm the deployment ordering remains stable.
