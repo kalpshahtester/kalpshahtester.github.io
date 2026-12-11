@@ -22,7 +22,7 @@ A professional portfolio showcasing manual software testing, WordPress and web q
 
 ## About
 
-Kalp Shah is a Manual QA Tester based in Gujarat, India, focused on functional, regression, responsive and cross-browser testing of WordPress and e-commerce websites. He is currently exploring Manual QA Tester / Web QA opportunities in **Ahmedabad on-site or remote / work-from-home roles only**.
+Kalp Shah is a Manual QA Tester based in Gujarat, India, focused on functional, regression, responsive and cross-browser testing of WordPress and e-commerce websites. He is currently exploring Manual QA Tester / Web QA opportunities in **Surat and Ahmedabad (on-site), or remote / work-from-home roles**.
 
 Most recently, he worked at **NXS Infotech Private Limited (May–November 2026)**, testing website functionality, UI consistency, forms, navigation, user authentication, product pages, cart, checkout, promotional coupons, responsive behaviour, page content and on-page SEO fundamentals. He captured testing evidence with screenshots or recordings, documented expected-versus-actual results, tracked defects and retested fixes.
 
@@ -91,7 +91,7 @@ The portfolio reflects a practical, evidence-led testing process:
 | Development environment | VS Code, Git and GitHub |
 | Portfolio implementation | HTML, CSS, JavaScript, Vite, Three.js, GSAP / ScrollTrigger and Lenis |
 
-The professional profile is focused on **Manual QA and Web Testing**. Kalp is currently seeking Manual QA / Web QA opportunities in Ahmedabad on-site or remote / work-from-home roles only. Supplementary course certificates are displayed separately from professional experience; they do not define the professional work history.
+The professional profile is focused on **Manual QA and Web Testing**. Kalp is currently seeking Manual QA / Web QA opportunities in Surat and Ahmedabad (on-site), or remote / work-from-home roles. Supplementary course certificates are displayed separately from professional experience; they do not define the professional work history.
 
 ## Education & Training
 
