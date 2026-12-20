@@ -853,7 +853,7 @@ body { line-height:1.65; }
 .professional-case a {display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 .practice-heading {margin-bottom:18px;font-size:1.35rem;letter-spacing:-.02em}
 .inspection-links a,.inspection-steps article>a,.card-actions>a:not(.button) {display:inline-flex;align-items:center;min-height:44px}
-.footer-separation-gap {height:clamp(32px,4vw,64px)}
+.footer-separation-gap {height:clamp(48px,4vw,64px)}
 @media(min-width:761px) and (max-height:700px){
  .hero {padding-block:20px 28px;gap:32px}
  .hero h1 {font-size:clamp(2.7rem,4.5vw,4.5rem)}
