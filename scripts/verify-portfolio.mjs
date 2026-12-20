@@ -122,6 +122,9 @@ for (const page of pages) {
 }
 
 const home = htmlByRoute.get("/");
+assert.match(home, /class="button button-primary resume-download-button"/, "Resume must be the primary hero action");
+assert.match(home, /id="professional-qa-case"/, "Anonymised professional QA case study must remain available");
+assert.ok(home.indexOf('id="professional-qa-case"') < home.indexOf('class="work-grid"'), "Professional experience must precede independent projects");
 assert.match(home, /class="hero-portrait"/, "Homepage must render the profile portrait");
 assert.match(home, /<figure class="hero-evidence" aria-labelledby="evidence-profile-caption">/, "The lead evidence figure must have a visible accessible caption.");
 assert.match(home, /alt="Portrait of Kalp Shah, Manual QA Tester"/, "Profile image needs descriptive alt text");
@@ -157,6 +160,7 @@ for (const route of ["/projects/saucedemo.html", "/projects/makemytrip.html"]) {
   assert.ok(html.includes('name="twitter:title"'), route + ": missing Twitter title metadata");
   assert.ok(html.includes('name="twitter:description"'), route + ": missing Twitter description metadata");
   assert.ok(!html.includes("/#projects"), route + ": obsolete homepage fragment found");
+  assert.ok(html.includes('download="Kalp-Shah-Manual-QA-Tester-Resume.pdf"'), route + ": resume download missing");
   assert.ok(html.includes('href="/#profile-title">About</a>'), route + ": About must link to the actual About Me heading");
   assert.ok(!html.includes('href="/#about"'), route + ": outdated About fragment");
 }

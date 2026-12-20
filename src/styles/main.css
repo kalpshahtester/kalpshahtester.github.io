@@ -825,3 +825,51 @@ body { line-height:1.65; }
   .site-footer small,.footer-availability p,.defect-preview .section-index,.defect-preview-copy>p:last-child { color:#444; }
   article,figure,.career-highlights { break-inside:avoid; }
 }
+
+/* Recruiter-first refinement: original type, images and evidence remain. */
+.hero {padding-block:clamp(28px,4vw,64px) clamp(28px,4vw,54px);gap:clamp(22px,5vw,76px)}
+.hero h1 {font-size:clamp(2.8rem,5.6vw,5.25rem);line-height:1.02}
+.hero h1 span {display:inline}
+.hero-name {margin-bottom:8px}
+.hero-specialty {margin-top:14px}
+.hero-lede {margin-top:8px;font-size:1rem}
+.hero-credentials {display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:18px 0 0;font-size:.92rem;color:var(--muted)}
+.hero-credentials strong {color:var(--ink);font-weight:700}
+.hero-availability {margin-top:10px;font-size:.9rem}
+.hero-actions {margin-top:16px}
+.hero-contact {display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:650}
+.hero-portrait-panel {width:min(100%,380px)}
+.career-highlights {padding-block:16px 24px}
+.career-highlights dl {margin-top:14px}
+.career-highlights dd {font-size:clamp(1.28rem,2.3vw,2rem)}
+:root {--section-space:clamp(60px,5.6vw,84px)}
+.professional-case {margin:24px 0 36px;padding:24px;border:1px solid var(--line);background:var(--paper);border-radius:5px;gap:24px}
+.professional-case h3 {margin:8px 0}
+.professional-case .case-privacy-note {font-size:.87rem;margin-top:14px}
+.professional-case .eyebrow {text-transform:none;letter-spacing:0;color:var(--muted)}
+.professional-example {border-bottom:1px solid var(--line);padding:3px 0}
+.professional-example summary {cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;line-height:1.45}
+.professional-example p {margin:0 0 10px;max-width:65ch}
+.professional-case a {display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+.practice-heading {margin-bottom:18px;font-size:1.35rem;letter-spacing:-.02em}
+.inspection-links a,.inspection-steps article>a,.card-actions>a:not(.button) {display:inline-flex;align-items:center;min-height:44px}
+.footer-separation-gap {height:clamp(32px,4vw,64px)}
+@media(min-width:761px) and (max-height:700px){
+ .hero {padding-block:20px 28px;gap:32px}
+ .hero h1 {font-size:clamp(2.7rem,4.5vw,4.5rem)}
+ .hero-portrait-panel {width:min(100%,300px)}
+ .hero-name {margin-bottom:4px}
+ .hero-specialty {margin-top:8px}
+ .hero-credentials {margin-top:10px}
+ .hero-actions {margin-top:10px}
+}
+@media(max-width:760px){
+ .hero {padding-block:28px 24px;gap:18px}
+ .hero h1 {font-size:clamp(2.5rem,10vw,4.25rem)}
+ .hero-portrait-panel {width:100%}
+ .professional-case {padding:16px;gap:16px}
+ .hero-credentials {gap:4px 14px}
+}
+@media(max-width:480px){.hero-portrait-panel{grid-template-columns:minmax(0,240px)}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight}.availability-dot{background:CanvasText}}
+@media print {.hero-contact,.hero-credentials{display:none}}

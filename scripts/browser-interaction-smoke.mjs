@@ -58,6 +58,8 @@ try {
     assert.equal(await linkedin.getAttribute("target"), "_blank", "LinkedIn should open in a new tab");
     assert.equal(await desktop.locator('.footer-contact-links a[href="https://www.linkedin.com/in/kalp-shah-software-tester/"]').count(), 1, "Contact LinkedIn link is missing");
     assert.equal(await desktop.locator('.hero-actions a[download]').count(), 1, "Exactly one résumé download action should be present");
+    assert.equal(await desktop.locator(".hero-actions a").first().getAttribute("id"), "resumeDownloadButton");
+    assert.ok(await desktop.locator(".hero-credentials").innerText().then(t => t.includes("6+ months") && t.includes("4+ years")));
     assert.equal(await desktop.locator("#resumeViewButton, .resume-view-button").count(), 0, "View Resume must not be displayed");
     assert.equal(await desktop.getByText("View Resume", { exact: true }).count(), 0, "Only Download Resume should be offered");
     const downloadResume = desktop.locator("#resumeDownloadButton");
@@ -222,7 +224,7 @@ try {
       assert.ok(metrics.documentWidth <= width + 1, width + "px document overflow: " + JSON.stringify(metrics));
       assert.ok(metrics.bodyWidth <= width + 1, width + "px body overflow: " + JSON.stringify(metrics));
       assert.ok(metrics.headerWidth <= width + 1, width + "px navigation overflow: " + JSON.stringify(metrics));
-      assert.equal(metrics.resumeActions.length, 3, width + "px should render Explore, Download Resume and LinkedIn only: " + JSON.stringify(metrics.resumeActions));
+      assert.equal(metrics.resumeActions.length, 3, width + "px should render Download Resume, Explore and LinkedIn only: " + JSON.stringify(metrics.resumeActions));
       for (const action of metrics.resumeActions) {
         assert.ok(action.visible && action.width > 0, width + "px hero action is hidden: " + JSON.stringify(action));
         assert.ok(action.left >= -1 && action.right <= width + 1, width + "px hero action is clipped: " + JSON.stringify(action));

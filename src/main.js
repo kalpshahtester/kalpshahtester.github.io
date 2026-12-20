@@ -241,3 +241,8 @@ function scheduleActiveNav(){if(!navFrame)navFrame=requestAnimationFrame(updateA
 addEventListener("scroll",scheduleActiveNav,{passive:true});
 addEventListener("resize",scheduleActiveNav);
 scheduleActiveNav();
+
+// QA lab interactions
+const form=document.querySelector('#qa-boundary');
+form.addEventListener('submit',event=>{event.preventDefault();const raw=document.querySelector('#qa-value').value.trim();const n=Number(raw);document.querySelector('#qa-result').textContent=/^[+-]?\d+$/.test(raw)&&Number.isInteger(n)&&n>=1&&n<=10?'Expected: accepted.':'Expected: rejected.';});
+const stage=document.querySelector('#qa-stage');const descriptions=['Record reproduction steps and evidence.','Developer investigates the defect.','A fix is ready for verification.','Repeat original steps and check related flows.','Close only after successful verification.'];stage.addEventListener('change',()=>{document.querySelector('#qa-stage-result').textContent=descriptions[stage.selectedIndex];});
