@@ -157,7 +157,17 @@ for (const route of ["/projects/saucedemo.html", "/projects/makemytrip.html"]) {
   assert.ok(html.includes('name="twitter:title"'), route + ": missing Twitter title metadata");
   assert.ok(html.includes('name="twitter:description"'), route + ": missing Twitter description metadata");
   assert.ok(!html.includes("/#projects"), route + ": obsolete homepage fragment found");
+  assert.ok(html.includes('href="/#profile-title">About</a>'), route + ": About must link to the actual About Me heading");
+  assert.ok(!html.includes('href="/#about"'), route + ": outdated About fragment");
 }
+
+const makeMyTrip = htmlByRoute.get("/projects/makemytrip.html");
+const makeMyTripEvidenceBase = "https://github.com/kalpshahtester/MakeMyTrip-Testing-Assessment/blob/main/Test_Documentation/";
+for (const filename of ["Test_Scenarios.xlsx", "Test_Cases.xlsx", "Bug_Report.xlsx", "Test_Summary_Report.docx"]) {
+  assert.ok(makeMyTrip.includes('href="' + makeMyTripEvidenceBase + filename + '"'), "MakeMyTrip missing verified evidence link: " + filename);
+}
+assert.doesNotMatch(makeMyTrip, /\.(xlsx|docx)\.\1(?=")/i, "MakeMyTrip contains a duplicate file extension");
+assert.ok(home.includes("<time>JUN 2020 — JAN 2025</time>"), "IT support dates must match the original resume");
 
 for (const file of ["src/styles/main.css", "src/styles/quality.css", "src/styles/refinements.css", "src/styles/portfolio-motion.css", "assets/css/premium.css", "assets/css/case-study.css"]) {
   const css = fs.readFileSync(path.join(root, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
